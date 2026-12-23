@@ -4,7 +4,7 @@
 
 Fabric-Mod für Minecraft 1.21.11: Drohnen kartieren Höhlen, Land und Meeresboden mit roten Lasern, zeigen alles als Hologramm und holen dir das Erz heraus.
 
-**[Zur Vorstellungsseite mit Trailern](https://jackoneill199.github.io/deepwatch/)** · **[Herunterladen (1.12.0)](https://github.com/JackONeill199/deepwatch/raw/main/deepwatch-1.12.0%2B1.21.11.jar)**
+**[Zur Vorstellungsseite mit Trailern](https://jackoneill199.github.io/deepwatch/)** · **[Anleitung mit allen Rezepten](https://jackoneill199.github.io/deepwatch/anleitung.html)** · **[Herunterladen (1.13.0)](https://github.com/JackONeill199/deepwatch/raw/main/deepwatch-1.13.0%2B1.21.11.jar)**
 
 ## Installieren
 
