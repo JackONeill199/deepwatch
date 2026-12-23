@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Deepwatch – Drohnen für Minecraft 1.21.11</title>
+<meta name="description" content="Fabric-Mod für Minecraft 1.21.11: Drohnen kartieren Höhlen, Land und Meeresboden mit roten Lasern, zeigen alles als Hologramm und bauen Erz ab.">
+<meta name="theme-color" content="#0b0f14">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Deepwatch">
+<meta property="og:description" content="Drohnen für alles, was unter dir liegt. Fabric-Mod für Minecraft 1.21.11.">
+<meta property="og:url" content="https://jackoneill199.github.io/deepwatch/">
+<meta property="og:image" content="https://jackoneill199.github.io/deepwatch/media/vorschau.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#kartieren">Zum Inhalt</a>
+
+<header class="top">
+  <a class="mark" href="#oben"><img src="icon.svg" alt="" width="32" height="32"><span>Deepwatch</span></a>
+  <nav aria-label="Abschnitte">
+    <a href="#kartieren">Kartieren</a>
+    <a href="#abbau">Abbauen</a>
+    <a href="#brille">Scan-Brille</a>
+    <a href="#wache">Wache</a>
+    <a href="#chor">Chor</a>
+    <a href="#installieren">Installieren</a>
+  </nav>
+  <button id="motion" type="button" aria-pressed="false" hidden>Bewegung aus</button>
+</header>
+
+<div class="depth" id="depth" aria-hidden="true"><b>Y&nbsp;120</b><i></i></div>
+
+<main>
+<section class="hero" id="oben" data-y="120">
+  <div class="sky"><video class="clip" src="media/himmel.mp4" poster="media/himmel.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+  <div class="cave"><canvas id="cave" aria-hidden="true"></canvas></div>
+  <div class="intro">
+    <h1><img src="media/wortmarke.svg" alt="Deepwatch" width="640" height="80"></h1>
+    <p class="lead">Drohnen für alles, was unter dir liegt. Sie tasten Höhlen mit einer roten Laserebene ab, bauen daraus eine Karte zum Durchlaufen und holen dir das Erz heraus.</p>
+    <p class="act">
+      <!-- VERSION: hier und in main.js (VERSION) ändern -->
+      <a class="btn" data-jar href="https://github.com/JackONeill199/deepwatch/raw/main/deepwatch-1.12.0%2B1.21.11.jar">Herunterladen</a>
+      <a class="btn line" data-trailer="1" href="media/trailer-1.mp4">Trailer ansehen</a>
+    </p>
+    <p class="small"><span data-version>Version 1.12.0</span>, Fabric, Minecraft 1.21.11</p>
+  </div>
+</section>
+
+<section class="s1" id="kartieren" data-y="48">
+  <div class="wrap">
+    <div class="head">
+      <h2>Der Laser zeichnet, was da ist</h2>
+      <p>Stell die Scanstation in eine Höhle und schick bis zu vier Scandrohnen los. Jede nimmt sich einen eigenen Gang. Die Laserebene steht quer zur Flugrichtung und gleitet an den Wänden entlang, und über der Station wächst die Karte live als Hologramm.</p>
+    </div>
+    <figure class="shot full"><video class="clip" src="media/laser.mp4" poster="media/laser.jpg" muted loop playsinline preload="none" aria-label="Eine Scandrohne schneidet mit ihrer roten Laserebene durch eine dunkle Höhle"></video><figcaption>Der erste Laser im Dunkeln.</figcaption></figure>
+    <div class="cols">
+      <figure class="shot"><video class="clip" src="media/holo.mp4" poster="media/holo.jpg" muted loop playsinline preload="none" aria-label="Über der Scanstation entsteht das Hologramm der Höhle"></video><figcaption>Erze stehen in der Farbe ihres Materials auf der Karte.</figcaption></figure>
+      <dl class="facts">
+        <div><dt>127 Blöcke</dt><dd>weit erkunden die Drohnen in jede Himmelsrichtung. Danach kehren sie von selbst um.</dd></div>
+        <div><dt>2 Drohnen</dt><dd>liegen einer neuen Station bei, zwei weitere passen hinein. Du baust sie selbst und legst sie ein.</dd></div>
+        <div><dt>etwa 3 %</dt><dd>Risiko pro Höhle, dass eine verloren geht. Nahe Lava, tiefen Schächten oder dem Chor ist es höher. Das Wrack kannst du bergen und reparieren.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="s2" id="kreuzer" data-y="30">
+  <div class="wrap">
+    <div class="head">
+      <h2>Kreuzer für das Land, Mutterschiff für das Meer</h2>
+      <p>Beide vermessen ihre Umgebung allein und finden dabei Höhleneingänge. Eingang anklicken, und sie setzen die kleinen Drohnen dort ab. Bauwerke wie Minen, Festungen oder Schiffswracks erkennen sie auch und erkunden sie auf Wunsch.</p>
+    </div>
+    <div class="pair">
+      <figure class="shot"><video class="clip" src="media/kreuzer.mp4" poster="media/kreuzer.jpg" muted loop playsinline preload="none" aria-label="Der Kartografie-Kreuzer fliegt über Hügel und tastet das Gelände ab"></video><figcaption><b>Kartografie-Kreuzer.</b> Fliegt das Gelände in Bahnen ab und lädt es selbst. Du musst nicht mitkommen.</figcaption></figure>
+      <figure class="shot"><video class="clip" src="media/meer.mp4" poster="media/meer.jpg" muted loop playsinline preload="none" aria-label="Das Mutterschiff setzt Tauchdrohnen ab"></video><figcaption><b>Mutterschiff.</b> Fährt aus der Werft, misst den Meeresboden und schickt Tauchdrohnen in geflutete Höhlen.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="s3" id="holo" data-y="14">
+  <div class="wrap">
+    <figure class="shot full"><video class="clip" src="media/raum.mp4" poster="media/raum.jpg" muted loop playsinline preload="none" aria-label="Ein Raum, ganz gefüllt mit dem Hologramm von Gelände und Höhle"></video></figure>
+    <div class="head">
+      <h2>Lauf durch deine Karte</h2>
+      <p>Auf dem Holotisch steht das vermessene Gelände als Modell. Noch größer geht es mit Holo-Projektoren: einer in jede Ecke, und der ganze Raum wird zur Karte.</p>
+    </div>
+    <ul class="three">
+      <li><b>Holotisch</b> Drei mal drei Blöcke. Heranzoomen, Eingang wählen, Drohnen losschicken, alles direkt am Modell.</li>
+      <li><b>Holo-Raum</b> Mindestens vier Projektoren, jede Seite 5 bis 48 Blöcke lang. Mit leerer Hand bedienst du die Karte, bis du fast in Originalgröße darin stehst.</li>
+      <li><b>Weltkarte</b> Alles, was je vermessen wurde, auf einer gemeinsamen Karte. Mit Marken, die alle sehen.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="s4" id="abbau" data-y="-4">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <h2>Jede Höhle bekommt eine Note</h2>
+        <p>Nach dem Erkunden gibt es 0 bis 100 Punkte. Erze zählen am meisten, dann der Zugang, dann die Größe. Bewertet wird nur, was die Drohnen wirklich gesehen haben. Probier es aus:</p>
+        <form class="grade" id="grade" onsubmit="return false">
+          <label for="g-ore">Erze <span>60 %</span></label><input id="g-ore" type="range" min="0" max="100" value="62">
+          <label for="g-way">Zugang <span>25 %</span></label><input id="g-way" type="range" min="0" max="100" value="55">
+          <label for="g-size">Größe <span>15 %</span></label><input id="g-size" type="range" min="0" max="100" value="40">
+        </form>
+      </div>
+      <output class="note" id="note" for="g-ore g-way g-size" data-g="B"><b>B</b><span>57 von 100 Punkten</span><small>A ab 65, B ab 48, C ab 30, darunter D</small></output>
+    </div>
+    <figure class="shot full"><video class="clip" src="media/noten.mp4" poster="media/noten.jpg" muted loop playsinline preload="none" aria-label="Auf der Holokarte stehen die Noten B und D über den Höhleneingängen"></video><figcaption>Im Spiel stehen die Noten direkt über den Eingängen.</figcaption></figure>
+
+    <div class="head">
+      <h2>Und die Landdrohne geht für dich hinein</h2>
+      <p>Mit dem Leitstand-Modul im Holotisch suchst du Höhle, Erz und Menge aus. Den Rest erledigen Kreuzer und Landdrohne.</p>
+    </div>
+    <div class="pair">
+      <figure class="shot"><video class="clip" src="media/haken.mp4" poster="media/haken.jpg" muted loop playsinline preload="none" aria-label="Der Kreuzer trägt die vierbeinige Landdrohne am Haken"></video><figcaption>Der Kreuzer trägt sie hin und seilt sie ab, auch durch tiefe Schächte.</figcaption></figure>
+      <figure class="shot"><video class="clip" src="media/bohrer.mp4" poster="media/bohrer.jpg" muted loop playsinline preload="none" aria-label="Die Landdrohne bohrt mit ihrem Arm Kupfererz aus der Wand"></video><figcaption>Unten bohrt sie kartiertes Erz aus der Wand. Die Beute kommt in die Truhe an der Landeplattform.</figcaption></figure>
+    </div>
+    <p class="aside">Ohne Leitstand folgt sie dir auf vier Beinen durch die Höhle. Zwei Modulplätze: Fracht, Licht, Schutz oder Abbau. Sie läuft zu Fuß, deshalb kommt sie nicht an jedes Erz. Ob ein Weg hinführt, siehst du vorher.</p>
+  </div>
+</section>
+
+<section class="s5" id="brille" data-y="-20">
+  <div class="wrap">
+    <div class="head">
+      <h2>Mit der Scan-Brille siehst du durch den Fels</h2>
+      <p>Zieh den Regler. Beide Bilder zeigen dieselbe Wand.</p>
+    </div>
+    <div class="cmp" id="cmp">
+      <img src="media/brille-aus.jpg" alt="Ohne Brille: eine dunkle Steinwand" width="1280" height="660" loading="lazy">
+      <img class="on" src="media/brille-an.jpg" alt="Mit Brille: hinter der Wand die Höhle als Bild aus Laserlinien, Redstone rot, Lava orange" width="1280" height="660" loading="lazy">
+      <i aria-hidden="true"></i>
+      <input id="cmp-r" type="range" min="0" max="100" value="58" aria-label="Anteil des Brillenbilds">
+    </div>
+    <ul class="three">
+      <li><b>Nur echte Daten</b> Die Brille zeigt, was deine Drohnen gemessen haben. Wo die Laser nur gestreift haben, bleiben Lücken, und alte Scans werden blass.</li>
+      <li><b>Monster</b> bekommen einen roten Rahmen, solange eine Drohne sie im Blick hat.</li>
+      <li><b class="amber">Deine Einheiten</b> tragen einen bernsteinfarbenen Rahmen, mit Name und Entfernung. Mit Signal reicht das 256 Blöcke weit.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="s6" id="wache" data-y="-36">
+  <div class="wrap">
+    <div class="head">
+      <h2>Drei Drohnen gegen das, was nachts kommt</h2>
+      <p>Eine sieht, eine jagt, und eine sollte man nicht direkt neben dem eigenen Haus benutzen.</p>
+    </div>
+    <article class="row">
+      <figure class="shot"><video class="clip" src="media/waechter.mp4" poster="media/waechter.jpg" muted loop playsinline preload="none" aria-label="Die Wächterdrohne markiert Monster mit roten Laserstrahlen"></video></figure>
+      <div><h3>Wächterdrohne</h3><p>Kreist über deiner Basis und markiert bis zu 32 Monster zugleich. Karte, Holotisch und Weltkarte zeigen sie live.</p></div>
+    </article>
+    <article class="row">
+      <figure class="shot"><img src="media/jagd.jpg" alt="Die Jagddrohne brennt mit drei Laserstrahlen auf drei Ziele" width="1280" height="600" loading="lazy"></figure>
+      <div><h3>Jagddrohne</h3><p>Fliegt zu den Monstern hin. Du wählst das Modul: Schienenkanone für einzelne schwere Treffer oder Laser für bis zu drei Ziele. Sie sichert ein Gebiet oder begleitet dich, und Blöcke bleiben heil.</p></div>
+    </article>
+    <article class="row">
+      <figure class="shot"><video class="clip" src="media/doom.mp4" poster="media/doom.jpg" muted loop playsinline preload="none" aria-label="Die Doomsday-Drohne erfasst viele Ziele und feuert"></video></figure>
+      <div><h3>Doomsday-Drohne</h3><p>Bis zu 24 Lenkraketen pro Salve, eine je Ziel. Dazu der Doomsday-Schlag: fünf Sekunden Sirene, eine schwere Bombe und danach ein brennender Krater von rund 25 Blöcken. Die Krater lassen sich abschalten.</p></div>
+    </article>
+    <figure class="shot full"><video class="clip" src="media/schlag.mp4" poster="media/schlag.jpg" muted loop playsinline preload="none" aria-label="Der Doomsday-Schlag: Explosion und brennender Krater"></video></figure>
+  </div>
+</section>
+
+<section class="s7" id="chor" data-y="-56">
+  <div class="wrap">
+    <figure class="shot full dark"><video class="clip" src="media/chor.mp4" poster="media/chor.jpg" muted loop playsinline preload="none" aria-label="Laternen in einer dunklen Höhle gehen eine nach der anderen aus"></video></figure>
+    <div class="head">
+      <h2>Unten lebt der Chor</h2>
+      <p>Augenlose Tiere, die sich mit Klicks und Echo zurechtfinden. Jedes ist nur eine Nervenzelle, erst Klopfen im Fels verbindet sie zu einem gemeinsamen Gehirn. Sie kreisen ein, legen Hinterhalte und lernen dazu. Und sie hören deine Drohnen.</p>
+    </div>
+    <div class="pair">
+      <figure class="shot"><img src="media/chor-land.jpg" alt="Zwei Huscher vorn, dahinter ein Pirscher und die Chormutter" width="1280" height="600" loading="lazy"><figcaption><b>Im Tiefenschiefer.</b> Huscher spähen und locken, Pirscher klettern und lauern. Selten kommt die Chormutter und spuckt Säure.</figcaption></figure>
+      <figure class="shot"><img src="media/chor-meer.jpg" alt="Schimmer mit leuchtenden Ködern, dahinter der Kantor" width="1280" height="600" loading="lazy"><figcaption><b>In der Tiefsee.</b> Schimmer ködern mit Licht, Zerrer ziehen dich hinab. Der Kantor ist groß wie ein Wal und stößt einen Schallstrahl aus.</figcaption></figure>
+    </div>
+    <p class="aside">Schleichen und Wolle sind leise, helles Licht macht sie langsam. Entdeckt eine Drohne den Chor, bekommst du Alarm und ein Zeichen auf allen Karten. Was die Expedition Nadir über ihn herausfand, steht in neun Logbüchern in den Truhen der Welt.</p>
+  </div>
+</section>
+
+<section class="s8" id="installieren" data-y="-64">
+  <div class="wrap split">
+    <div>
+      <h2>Installieren</h2>
+      <ol>
+        <li><b>Fabric Loader</b> ab 0.17.0 für Minecraft 1.21.11 installieren. Das Spiel braucht Java 21.</li>
+        <li><a href="https://modrinth.com/mod/fabric-api">Fabric API</a> für 1.21.11 in den Ordner <code>mods</code> legen.</li>
+        <li>Die Deepwatch-Datei dazulegen. Eine ältere Version vorher herausnehmen.</li>
+        <li>Im Mehrspielermodus brauchen der Server und alle Spieler die Mod.</li>
+      </ol>
+      <p>Mit Iris sind Laser und Hologramme auch unter Shaderpacks zu sehen. Die Farben fallen je nach Pack etwas anders aus.</p>
+    </div>
+    <div class="get">
+      <img src="icon.svg" alt="" width="120" height="120" loading="lazy">
+      <p><b data-version>Version 1.12.0</b><br>Fabric, Minecraft 1.21.11</p>
+      <a class="btn" data-jar href="https://github.com/JackONeill199/deepwatch/raw/main/deepwatch-1.12.0%2B1.21.11.jar">Herunterladen</a>
+      <p><a data-trailer="1" href="media/trailer-1.mp4">Trailer: Unter dir ist es dunkel</a><br><a data-trailer="2" href="media/trailer-2.mp4">Trailer: Scannen und Abbauen</a></p>
+    </div>
+  </div>
+  <footer class="wrap">
+    <p>Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt oder mit ihnen verbunden.</p>
+    <p>Trailer mit Photon-Shader. <a href="https://github.com/JackONeill199/deepwatch">Deepwatch auf GitHub</a></p>
+  </footer>
+</section>
+</main>
+
+<dialog id="player" aria-label="Trailer">
+  <video controls playsinline preload="none"></video>
+  <div><button type="button" data-t="1">Unter dir ist es dunkel</button><button type="button" data-t="2">Scannen und Abbauen</button><button type="button" id="close">Schließen</button></div>
+</dialog>
+<script src="main.js"></script>
+</body>
+</html>
