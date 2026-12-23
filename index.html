@@ -15,7 +15,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <a class="skip" href="#kartieren">Zum Inhalt</a>
@@ -29,6 +29,7 @@
     <a href="#wache">Wache</a>
     <a href="#chor">Chor</a>
     <a href="#installieren">Installieren</a>
+    <a href="anleitung.html">Anleitung</a>
   </nav>
   <button id="motion" type="button" aria-pressed="false" hidden>Bewegung aus</button>
 </header>
@@ -44,10 +45,10 @@
     <p class="lead">Drohnen für alles, was unter dir liegt. Sie tasten Höhlen mit einer roten Laserebene ab, bauen daraus eine Karte zum Durchlaufen und holen dir das Erz heraus.</p>
     <p class="act">
       <!-- VERSION: hier und in main.js (VERSION) ändern -->
-      <a class="btn" data-jar href="https://github.com/JackONeill199/deepwatch/raw/main/deepwatch-1.12.0%2B1.21.11.jar">Herunterladen</a>
+      <a class="btn" data-jar href="https://github.com/JackONeill199/deepwatch/raw/main/deepwatch-1.13.0%2B1.21.11.jar">Herunterladen</a>
       <a class="btn line" data-trailer="1" href="media/trailer-1.mp4">Trailer ansehen</a>
     </p>
-    <p class="small"><span data-version>Version 1.12.0</span>, Fabric, Minecraft 1.21.11</p>
+    <p class="small"><span data-version>Version 1.13.0</span>, Fabric, Minecraft 1.21.11</p>
   </div>
 </section>
 
@@ -76,7 +77,7 @@
       <p>Beide vermessen ihre Umgebung allein und finden dabei Höhleneingänge. Eingang anklicken, und sie setzen die kleinen Drohnen dort ab. Bauwerke wie Minen, Festungen oder Schiffswracks erkennen sie auch und erkunden sie auf Wunsch.</p>
     </div>
     <div class="pair">
-      <figure class="shot"><video class="clip" src="media/kreuzer.mp4" poster="media/kreuzer.jpg" muted loop playsinline preload="none" aria-label="Der Kartografie-Kreuzer fliegt über Hügel und tastet das Gelände ab"></video><figcaption><b>Kartografie-Kreuzer.</b> Fliegt das Gelände in Bahnen ab und lädt es selbst. Du musst nicht mitkommen.</figcaption></figure>
+      <figure class="shot"><video class="clip" src="media/kreuzer.mp4" poster="media/kreuzer.jpg" muted loop playsinline preload="none" aria-label="Der Kartografie-Kreuzer fliegt über Hügel und tastet das Gelände ab"></video><figcaption><b>Kartografie-Kreuzer.</b> Fliegt das Gelände von der Basis nach außen ab und lädt es selbst. Du musst nicht mitkommen.</figcaption></figure>
       <figure class="shot"><video class="clip" src="media/meer.mp4" poster="media/meer.jpg" muted loop playsinline preload="none" aria-label="Das Mutterschiff setzt Tauchdrohnen ab"></video><figcaption><b>Mutterschiff.</b> Fährt aus der Werft, misst den Meeresboden und schickt Tauchdrohnen in geflutete Höhlen.</figcaption></figure>
     </div>
   </div>
@@ -193,17 +194,18 @@
         <li>Im Mehrspielermodus brauchen der Server und alle Spieler die Mod.</li>
       </ol>
       <p>Mit Iris sind Laser und Hologramme auch unter Shaderpacks zu sehen. Die Farben fallen je nach Pack etwas anders aus.</p>
+      <p><a href="anleitung.html">Zur Anleitung mit Schnellstart und allen Rezepten</a></p>
     </div>
     <div class="get">
       <img src="icon.svg" alt="" width="120" height="120" loading="lazy">
-      <p><b data-version>Version 1.12.0</b><br>Fabric, Minecraft 1.21.11</p>
-      <a class="btn" data-jar href="https://github.com/JackONeill199/deepwatch/raw/main/deepwatch-1.12.0%2B1.21.11.jar">Herunterladen</a>
+      <p><b data-version>Version 1.13.0</b><br>Fabric, Minecraft 1.21.11</p>
+      <a class="btn" data-jar href="https://github.com/JackONeill199/deepwatch/raw/main/deepwatch-1.13.0%2B1.21.11.jar">Herunterladen</a>
       <p><a data-trailer="1" href="media/trailer-1.mp4">Trailer: Unter dir ist es dunkel</a><br><a data-trailer="2" href="media/trailer-2.mp4">Trailer: Scannen und Abbauen</a></p>
     </div>
   </div>
   <footer class="wrap">
     <p>Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt oder mit ihnen verbunden.</p>
-    <p>Trailer mit Photon-Shader. <a href="https://github.com/JackONeill199/deepwatch">Deepwatch auf GitHub</a></p>
+    <p>Trailer mit Photon-Shader. <a href="anleitung.html">Anleitung</a>, <a href="https://github.com/JackONeill199/deepwatch">Deepwatch auf GitHub</a></p>
   </footer>
 </section>
 </main>
@@ -212,6 +214,6 @@
   <video controls playsinline preload="none"></video>
   <div><button type="button" data-t="1">Unter dir ist es dunkel</button><button type="button" data-t="2">Scannen und Abbauen</button><button type="button" id="close">Schließen</button></div>
 </dialog>
-<script src="main.js?v=2"></script>
+<script src="main.js?v=3"></script>
 </body>
 </html>

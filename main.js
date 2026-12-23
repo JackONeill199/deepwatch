@@ -1,5 +1,5 @@
 /* ===== Neue Version der Mod: nur diese Zeile ändern ===== */
-const VERSION = '1.12.0';
+const VERSION = '1.13.0';
 /* ======================================================== */
 {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
