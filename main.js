@@ -56,12 +56,12 @@ addEventListener('scroll', ask, { passive: true });
 addEventListener('resize', ask);
 gauge();
 
-/* Grade of a cave, with the weights and steps of the mod */
+/* Grade of a cave, simplified */
 const sliders = ['#g-ore', '#g-way', '#g-size'].map(s => $(s)), note = $('#note');
 function grade() {
-	const [ore, way, size] = sliders.map(s => +s.value), p = Math.round(ore * .6 + way * .25 + size * .15);
-	const g = p >= 65 ? 'A' : p >= 48 ? 'B' : p >= 30 ? 'C' : 'D';
-	note.dataset.g = g; $('b', note).textContent = g; $('span', note).textContent = p + ' von 100 Punkten';
+	const [ore, way, size] = sliders.map(s => +s.value), p = ore * .5 + way * .3 + size * .2;
+	const g = p >= 70 ? 'A' : p >= 50 ? 'B' : p >= 30 ? 'C' : 'D';
+	note.dataset.g = g; $('b', note).textContent = g; $('span', note).textContent = { A: 'Nichts wie hin', B: 'Lohnt sich', C: 'Kann warten', D: 'Lass es' }[g];
 }
 for (const s of sliders) s.addEventListener('input', grade);
 grade();
