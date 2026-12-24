@@ -61,7 +61,7 @@ const sliders = ['#g-ore', '#g-way', '#g-size'].map(s => $(s)), note = $('#note'
 function grade() {
 	const [ore, way, size] = sliders.map(s => +s.value), p = ore * .5 + way * .3 + size * .2;
 	const g = p >= 70 ? 'A' : p >= 50 ? 'B' : p >= 30 ? 'C' : 'D';
-	note.dataset.g = g; $('b', note).textContent = g; $('span', note).textContent = { A: 'Nichts wie hin', B: 'Lohnt sich', C: 'Kann warten', D: 'Lass es' }[g];
+	note.dataset.g = g; $('b', note).textContent = g; $('span', note).textContent = { A: 'Sehr gut', B: 'Gut', C: 'Mittel', D: 'Schlecht' }[g];
 }
 for (const s of sliders) s.addEventListener('input', grade);
 grade();
