@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://jackoneill199.github.io/deepwatch/"><img src="https://jackoneill199.github.io/deepwatch/media/banner.png" alt="Deepwatch: Drohnen für alles, was unter dir liegt" width="100%"></a>
+  <a href="https://jackoneill199.github.io/deepwatch/"><img src="https://jackoneill199.github.io/deepwatch/media/banner.png" alt="Deepwatch: Drohnen-Mod für Minecraft" width="100%"></a>
 </p>
 
 Fabric-Mod für Minecraft 1.21.11: Drohnen kartieren Höhlen, Land und Meeresboden mit roten Lasern, zeigen alles als Hologramm und holen dir das Erz heraus.
