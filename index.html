@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Deepwatch – Drohnen für Minecraft 1.21.11</title>
-<meta name="description" content="Fabric-Mod für Minecraft 1.21.11: Drohnen kartieren Höhlen, Land und Meeresboden mit roten Lasern, zeigen alles als Hologramm und bauen Erz ab.">
+<meta name="description" content="Fabric-Mod für Minecraft 1.21.11: Drohnen kartieren Höhlen, Land und Meeresboden mit roten Lasern, zeigen alles als Hologramm und bauen Erz ab. Mit Solarfeldern, Windrädern und eigenem Stromnetz.">
 <meta name="theme-color" content="#0b0f14">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Deepwatch">
@@ -15,7 +15,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#kartieren">Zum Inhalt</a>
@@ -25,9 +25,11 @@
   <nav aria-label="Abschnitte">
     <a href="#kartieren">Kartieren</a>
     <a href="#abbau">Abbauen</a>
-    <a href="#brille">Scan-Brille</a>
+    <a href="#strom">Strom</a>
+    <a href="#brille">Brille</a>
     <a href="#wache">Wache</a>
     <a href="#chor">Chor</a>
+    <a href="#roadmap">Roadmap</a>
     <a href="#installieren">Installieren</a>
     <a href="anleitung.html">Anleitung</a>
   </nav>
@@ -45,10 +47,10 @@
     <p class="lead">Eine Drohnen-Mod für Minecraft. Deine Drohnen scannen Höhlen per Laser, zeigen sie als 3D-Hologramm und bauen auf Wunsch das Erz ab.</p>
     <p class="act">
       <!-- VERSION: hier und in main.js (VERSION) ändern -->
-      <a class="btn" data-jar href="https://github.com/JackONeill199/deepwatch/raw/main/deepwatch-1.13.0%2B1.21.11.jar">Herunterladen</a>
-      <a class="btn line" data-trailer="1" href="media/trailer-1.mp4">Trailer ansehen</a>
+      <a class="btn" data-jar href="https://github.com/JackONeill199/deepwatch/raw/main/deepwatch-1.18.0%2B1.21.11.jar">Herunterladen</a>
+      <a class="btn line" data-trailer="3" href="media/trailer-3.mp4">Trailer ansehen</a>
     </p>
-    <p class="small"><span data-version>Version 1.13.0</span>, Fabric, Minecraft 1.21.11</p>
+    <p class="small"><span data-version>Version 1.18.0</span>, Fabric, Minecraft 1.21.11</p>
   </div>
 </section>
 
@@ -88,10 +90,13 @@
     <figure class="shot full"><video class="clip" src="media/raum.mp4" poster="media/raum.jpg" muted loop playsinline preload="none" aria-label="Ein Raum, ganz gefüllt mit dem Hologramm von Gelände und Höhle"></video></figure>
     <div class="head">
       <h2>Karten als Hologramm</h2>
-      <p>Der Holotisch zeigt das vermessene Gelände als Modell. Mit Holo-Projektoren in den Ecken füllt die Karte einen ganzen Raum, und du kannst darin herumlaufen.</p>
+      <p>Das vermessene Gelände steht als Modell auf dem Tisch. Mit Holo-Projektoren in den Ecken füllt die Karte einen ganzen Raum, und du kannst darin herumlaufen.</p>
     </div>
-    <ul class="three">
-      <li><b>Holotisch</b> Du kannst zoomen, Eingänge auswählen und Drohnen direkt von dort losschicken.</li>
+    <article class="row">
+      <figure class="shot"><video class="clip" src="media/tisch.mp4" poster="media/tisch.jpg" muted loop playsinline preload="none" aria-label="Der Holotisch geht an und zeigt das Gelände als aufgeschnittenes Modell"></video></figure>
+      <div><h3>Holotisch</h3><p>Zeigt Land und Meer wie ein aufgeschnittenes Modell, mit Erde und Fels an den Kanten. Du kannst zoomen, Eingänge auswählen und Drohnen direkt von dort losschicken. Mehrere Basen in der Nähe erscheinen auf einer gemeinsamen Karte.</p></div>
+    </article>
+    <ul class="three two">
       <li><b>Holo-Raum</b> Einzelne Stellen lassen sich fast bis auf Originalgröße heranholen.</li>
       <li><b>Weltkarte</b> Sammelt alle Scans auf einer Karte. Markierungen sehen auch deine Mitspieler.</li>
     </ul>
@@ -116,13 +121,39 @@
 
     <div class="head">
       <h2>Erz abbauen lassen</h2>
-      <p>Mit dem Leitstand-Modul wählst du am Holotisch Höhle, Erz und Menge aus. Kreuzer und Landdrohne übernehmen dann den Abbau.</p>
+      <p>Mit dem Leitstand-Modul wählst du am Holotisch eine Höhle, ein oder mehrere Erze und die Menge aus. Kreuzer und Landdrohne übernehmen dann den Abbau.</p>
     </div>
     <div class="pair">
       <figure class="shot"><video class="clip" src="media/haken.mp4" poster="media/haken.jpg" muted loop playsinline preload="none" aria-label="Der Kreuzer trägt die vierbeinige Landdrohne am Haken"></video><figcaption>Der Kreuzer bringt die Landdrohne zur Höhle und seilt sie ab.</figcaption></figure>
       <figure class="shot"><video class="clip" src="media/bohrer.mp4" poster="media/bohrer.jpg" muted loop playsinline preload="none" aria-label="Die Landdrohne bohrt mit ihrem Arm Kupfererz aus der Wand"></video><figcaption>Sie baut das Erz ab. Es landet in der Truhe an der Landeplattform.</figcaption></figure>
     </div>
-    <p class="aside">Ohne Leitstand läuft dir die Landdrohne einfach hinterher. Du kannst sie mit zwei Modulen ausrüsten: Fracht, Licht, Schutz oder Abbau. Nicht jedes Erz ist für sie erreichbar, das siehst du aber vor dem Start.</p>
+    <div class="pair">
+      <figure class="shot"><video class="clip" src="media/seil.mp4" poster="media/seil.jpg" muted loop playsinline preload="none" aria-label="Die Landdrohne zieht sich an einem Seil die Felswand hinauf"></video><figcaption><b>Seilhaken.</b> Damit kommt die Landdrohne hohe Wände hinauf und in tiefe Schächte hinunter.</figcaption></figure>
+      <figure class="shot"><video class="clip" src="media/seedrohne.mp4" poster="media/seedrohne.jpg" muted loop playsinline preload="none" aria-label="Die Seedrohne taucht mit eingeschalteten Leuchten durch dunkles Wasser"></video><figcaption><b>Seedrohne.</b> Begleitet dich unter Wasser und baut Erz in gefluteten Höhlen ab.</figcaption></figure>
+    </div>
+    <p class="aside">Ohne Leitstand läuft dir die Landdrohne einfach hinterher. Du kannst sie mit zwei Modulen ausrüsten: Fracht, Licht, Schutz oder Abbau. Nicht jedes Erz ist für sie erreichbar, das siehst du aber vor dem Start. Auf Wunsch leuchtet sie auch eine ganze Höhle mit Fackeln aus, damit dort keine Monster mehr entstehen.</p>
+  </div>
+</section>
+
+<section class="s4b" id="strom" data-y="-12">
+  <div class="wrap">
+    <div class="head">
+      <h2>Strom für die Basis</h2>
+      <p>Seit dem Update „Power“ brauchen fast alle Geräte Strom. Du baust Kraftwerke, verlegst Kabel und legst Vorräte für die Nacht an.</p>
+    </div>
+    <figure class="shot full"><video class="clip" src="media/strom.mp4" poster="media/strom.jpg" muted loop playsinline preload="none" aria-label="Windräder und Solarfelder im Abendlicht"></video><figcaption>Solarfelder und Windräder versorgen eine Basis.</figcaption></figure>
+    <div class="pair">
+      <figure class="shot"><video class="clip" src="media/windrad.mp4" poster="media/windrad.jpg" muted loop playsinline preload="none" aria-label="Ein Windrad entsteht Stück für Stück: Mast, Generator, Flügel"></video><figcaption><b>Windräder.</b> Du baust sie Stück für Stück auf, vom Fundament bis zu den Flügeln. Es gibt eine selbst gebaute und eine große Ausführung.</figcaption></figure>
+      <figure class="shot"><video class="clip" src="media/kabel.mp4" poster="media/kabel.jpg" muted loop playsinline preload="none" aria-label="Ein Kabel rollt sich von der Trommel ab und wird am Verteilerkasten angeschlossen"></video><figcaption><b>Kabel.</b> Neue Geräte verbinden sich mit einem Kraftwerk in der Nähe, wenn du Kupfer dabeihast. Mit dem Kabelwerkzeug verlegst du sie selbst.</figcaption></figure>
+    </div>
+    <div class="cols">
+      <figure class="shot"><video class="clip" src="media/quelle.mp4" poster="media/quelle.jpg" muted loop playsinline preload="none" aria-label="Das Quellenkraftwerk steht zwischen heißen Schloten am Meeresgrund"></video><figcaption><b>Quellenkraftwerk.</b> Nutzt die Hitze heißer Quellen in der Tiefsee.</figcaption></figure>
+      <dl class="facts">
+        <div><dt>Speichern</dt><dd>Speicherbänke sammeln Strom für Nacht und Flaute.</dd></div>
+        <div><dt>Mitnehmen</dt><dd>Energiezellen versorgen Brille, Scanstation und Drohnen unterwegs.</dd></div>
+        <div><dt>Abschalten</dt><dd>Wer ohne Strom spielen möchte, stellt ihn mit einer Spielregel ab.</dd></div>
+      </dl>
+    </div>
   </div>
 </section>
 
@@ -130,7 +161,7 @@
   <div class="wrap">
     <div class="head">
       <h2>Die Scan-Brille</h2>
-      <p>Damit siehst du gescannte Höhlen durch Wände. Mit dem Regler kannst du vergleichen.</p>
+      <p>Damit siehst du gescannte Höhlen durch Wände. Sie zeigt dir auch den Weg zu einem markierten Eingang und wieder hinaus. Mit dem Regler kannst du vergleichen.</p>
     </div>
     <div class="cmp" id="cmp">
       <img src="media/brille-aus.jpg" alt="Ohne Brille: eine dunkle Steinwand" width="1280" height="660" loading="lazy">
@@ -157,8 +188,8 @@
       <div><h3>Wächterdrohne</h3><p>Kreist über deiner Basis und markiert Monster. Du siehst sie live auf allen Karten.</p></div>
     </article>
     <article class="row">
-      <figure class="shot"><img src="media/jagd.jpg" alt="Die Jagddrohne brennt mit drei Laserstrahlen auf drei Ziele" width="1280" height="600" loading="lazy"></figure>
-      <div><h3>Jagddrohne</h3><p>Greift Monster an, entweder in einem festen Gebiet oder als Begleitung. Die Schienenkanone macht viel Schaden an einem Ziel, der Laser trifft mehrere gleichzeitig. Blöcke gehen dabei nicht kaputt.</p></div>
+      <figure class="shot"><video class="clip" src="media/jagd.mp4" poster="media/jagd.jpg" muted loop playsinline preload="none" aria-label="Die Jagddrohne scannt eine dunkle Höhle mit rotem Licht und schießt"></video></figure>
+      <div><h3>Jagddrohne</h3><p>Greift Monster an, entweder in einem festen Gebiet oder als Begleitung. Die Schienenkanone macht viel Schaden an einem Ziel, der Laser trifft mehrere gleichzeitig. Blöcke gehen dabei nicht kaputt. Sie fliegt auch in große Höhlen, wenn der Eingang breit genug ist.</p></div>
     </article>
     <article class="row">
       <figure class="shot"><video class="clip" src="media/doom.mp4" poster="media/doom.jpg" muted loop playsinline preload="none" aria-label="Die Doomsday-Drohne erfasst viele Ziele und feuert"></video></figure>
@@ -183,6 +214,37 @@
   </div>
 </section>
 
+<section class="s7b" id="roadmap" data-y="-60">
+  <div class="wrap">
+    <div class="head">
+      <h2>Roadmap</h2>
+      <p>Daran wird gearbeitet. Reihenfolge und Inhalt können sich noch ändern.</p>
+    </div>
+    <div class="plan">
+      <section class="done"><h3>Zuletzt fertig</h3>
+        <ul>
+          <li><b>Update „Power“</b> Kraftwerke, Kabel, Speicher und große Windräder.</li>
+          <li><b>Handbuch im Spiel</b> Alle Geräte und Rezepte zum Nachschlagen.</li>
+          <li><b>Mehrere Erze pro Auftrag</b> Für Landdrohne und Seedrohne.</li>
+          <li><b>Seedrohne</b> Dazu Manganknollen und heiße Quellen in der Tiefsee.</li>
+        </ul></section>
+      <section class="next"><h3>Als Nächstes</h3>
+        <ul>
+          <li><b>Waffenstrom der Jagddrohne</b> Laser und Schienenkanone verbrauchen eigenen Strom. Für den Heimflug bleibt immer genug übrig.</li>
+          <li><b>Fusionsreaktor</b> Ein großes Kraftwerk für späte Spielphasen.</li>
+          <li><b>Forschung</b> Ein Forschungsbaum schaltet neue Geräte und Verbesserungen frei.</li>
+        </ul></section>
+      <section><h3>Später</h3>
+        <ul>
+          <li><b>Alte Zivilisation</b> Ruinen mit einer eigenen Geschichte.</li>
+          <li><b>Die große Krise</b> Der Chor breitet sich aus, und du musst ihn aufhalten.</li>
+          <li><b>Neue Gegner</b> Verwilderte Drohnen und ein Chor-Wesen für die Luft.</li>
+          <li><b>Sperrzone</b> Ein seltenes Biom mit einer verlassenen Stadt.</li>
+        </ul></section>
+    </div>
+  </div>
+</section>
+
 <section class="s8" id="installieren" data-y="-64">
   <div class="wrap split">
     <div>
@@ -194,17 +256,18 @@
         <li>Im Mehrspielermodus brauchen der Server und alle Spieler die Mod.</li>
       </ol>
       <p>Shaderpacks über Iris funktionieren. Je nach Pack sehen die Farben etwas anders aus.</p>
-      <p><a href="anleitung.html">Anleitung mit Schnellstart und allen Rezepten</a></p>
+      <p>Im Spiel hilft das Handbuch weiter. Du stellst es aus einem Buch und einem Kupferbarren her. Dasselbe gibt es hier: <a href="anleitung.html">Anleitung mit Schnellstart und allen Rezepten</a>.</p>
     </div>
     <div class="get">
       <img src="icon.svg" alt="" width="120" height="120" loading="lazy">
-      <p><b data-version>Version 1.13.0</b><br>Fabric, Minecraft 1.21.11</p>
-      <a class="btn" data-jar href="https://github.com/JackONeill199/deepwatch/raw/main/deepwatch-1.13.0%2B1.21.11.jar">Herunterladen</a>
-      <p><a data-trailer="1" href="media/trailer-1.mp4">Trailer 1</a><br><a data-trailer="2" href="media/trailer-2.mp4">Trailer 2: Scannen und Abbauen</a></p>
+      <p><b data-version>Version 1.18.0</b><br>Fabric, Minecraft 1.21.11</p>
+      <a class="btn" data-jar href="https://github.com/JackONeill199/deepwatch/raw/main/deepwatch-1.18.0%2B1.21.11.jar">Herunterladen</a>
+      <p><a data-trailer="3" href="media/trailer-3.mp4">Trailer 3: Power</a><br><a data-trailer="1" href="media/trailer-1.mp4">Trailer 1</a><br><a data-trailer="2" href="media/trailer-2.mp4">Trailer 2: Scannen und Abbauen</a></p>
     </div>
   </div>
   <footer class="wrap">
     <p>Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt oder mit ihnen verbunden.</p>
+    <p>Musik im Trailer „Power“: <a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300025">„The Complex“</a> von Kevin MacLeod (incompetech.com), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, gekürzt und bearbeitet.</p>
     <p>Trailer mit Photon-Shader. <a href="anleitung.html">Anleitung</a>, <a href="https://github.com/JackONeill199/deepwatch">Deepwatch auf GitHub</a></p>
   </footer>
 </section>
@@ -212,8 +275,8 @@
 
 <dialog id="player" aria-label="Trailer">
   <video controls playsinline preload="none"></video>
-  <div><button type="button" data-t="1">Trailer 1</button><button type="button" data-t="2">Trailer 2</button><button type="button" id="close">Schließen</button></div>
+  <div><button type="button" data-t="1">Trailer 1</button><button type="button" data-t="2">Trailer 2</button><button type="button" data-t="3">Trailer 3: Power</button><button type="button" id="close">Schließen</button></div>
 </dialog>
-<script src="main.js?v=4"></script>
+<script src="main.js?v=5"></script>
 </body>
 </html>
