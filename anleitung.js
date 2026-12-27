@@ -1,5 +1,6 @@
 {
 	const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
+	const T = document.documentElement.lang === 'en' ? ['Nothing found', 'section', 'sections'] : ['Nichts gefunden', 'Abschnitt', 'Abschnitte'];
 	const toc = $('#toc'), q = $('#q'), out = $('#treffer'), narrow = matchMedia('(max-width: 900px)');
 	$('#suche').hidden = false;
 	const fold = () => { toc.open = !narrow.matches; };
@@ -37,7 +38,7 @@
 			}
 			s.el.classList.toggle('weg', !any); links.get(s.el.id)?.parentNode.classList.toggle('weg', !any);
 		}
-		out.textContent = !words.length ? '' : !hits ? 'Nichts gefunden' : hits === 1 ? '1 Abschnitt' : hits + ' Abschnitte';
+		out.textContent = !words.length ? '' : !hits ? T[0] : hits === 1 ? '1 ' + T[1] : hits + ' ' + T[2];
 		mark(words);
 	};
 	q.addEventListener('input', search);
@@ -62,4 +63,6 @@
 		if (!narrow.matches) { const box = $('aside'), r = a.getBoundingClientRect(), b = box.getBoundingClientRect(); if (r.top < b.top + 40 || r.bottom > b.bottom - 20) box.scrollTop += r.top - b.top - b.height / 2; }
 	};
 	addEventListener('scroll', follow, { passive: true }); follow();
+	// Der Sprachwechsel bleibt beim gleichen Abschnitt
+	$('.lang').addEventListener('click', e => { if (now && scrollY > 200) e.currentTarget.hash = now.id; });
 }

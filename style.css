@@ -21,6 +21,7 @@ p{max-width:64ch;text-wrap:pretty}
 .top nav{display:flex;gap:4px}
 .top nav a{padding:12px 10px;text-decoration:none;font-size:16px;text-shadow:0 1px 6px #0009}
 .top nav a:hover{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px}
+.lang{padding:12px 6px;font-size:16px;text-shadow:0 1px 6px #0009;white-space:nowrap}
 #motion{font:inherit;font-size:15px;color:var(--ink);background:#0b0f14b0;border:1px solid #ffffff40;min-height:40px;padding:0 12px;cursor:pointer}
 #motion:hover{border-color:#fff}
 
@@ -59,6 +60,7 @@ main>section:not(.hero)::before{clip-path:inset(2px 0 0);content:"";position:abs
 .s5{--rock:#141c24;--k:url(media/kante3.svg)}
 .s6{--rock:#10161c;--k:url(media/kante1.svg)}
 .s7{--rock:#090d0c;--k:url(media/kante2.svg)}
+.s7a{--rock:#080b0b;--k:url(media/kante3.svg)}
 .s7b{--rock:#07090a;--k:url(media/kante1.svg);--h:120px}
 .s8{--rock:#050607;--k:url(media/kante3.svg)}
 .s8{padding-bottom:32px!important}
@@ -73,10 +75,18 @@ main>section:not(.hero)::before{clip-path:inset(2px 0 0);content:"";position:abs
 .facts{display:grid;gap:22px}
 .facts dt{font-size:clamp(28px,3vw,40px);line-height:1.1;font-weight:700;color:var(--holo)}
 .facts dd{color:#d5dee4}
+/* Kapsel quadratisch, Bunker 16:9, beide gleich hoch */
+.duo{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,16fr);gap:clamp(20px,2.4vw,36px)}
+.duo .shot img{aspect-ratio:16/9}.duo .shot:first-child img{aspect-ratio:1}
+.teile img{width:64px;height:64px;margin-bottom:10px}
+.row .weiter{margin-top:28px}
+.film{width:100%;max-width:420px;padding:0!important}
+.film img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.film span{display:block;margin-top:8px}
 .aside{font-size:19px;line-height:1.5;max-width:70ch}
 
 /* pictures: a laser line uncovers each one once */
-.shot video,.shot img{width:100%;aspect-ratio:12/5;object-fit:cover;background:#000}
+.shot video,.shot img{width:100%;height:auto;aspect-ratio:12/5;object-fit:cover;background:#000}
 .pair .shot video,.pair .shot img,.row .shot video,.row .shot img{aspect-ratio:16/9}
 .shot{position:relative}
 .shot figcaption{margin-top:10px;font-size:16px;color:var(--soft)}
@@ -146,12 +156,15 @@ dialog button[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 -3px
 dialog #close{margin-left:auto}
 
 @media(max-width:1340px){.depth{top:auto;bottom:14px;right:12px;width:auto;background:none}.depth::before,.depth i{display:none}.depth b{position:static;display:block;transform:none;background:#0b0f14d9;border-left:3px solid var(--red);padding:4px 10px;text-shadow:none}}
-@media(min-width:861px) and (max-width:1040px){.mark span{display:none}}
-@media(max-width:980px){.top{gap:10px}.top nav a{padding:12px 6px;font-size:15px;white-space:nowrap}#motion{white-space:nowrap}}
+.top nav a,#motion{white-space:nowrap}
+@media(min-width:1101px) and (max-width:1360px){body:not(.doc) .mark span{display:none}}
+@media(max-width:1240px){.top{gap:10px}.top nav a{padding:12px 6px;font-size:15px}}
+@media(max-width:1100px){.top nav{display:none}}
+@media(max-width:480px){body:not(.doc) .mark span,.heim{display:none}}
 @media(max-width:860px){
- .top nav{display:none}
  .head,.cols,.split,.row,.three,.plan{grid-template-columns:minmax(0,1fr)}
  .row:nth-of-type(even) .shot{order:0}
+ .duo{grid-template-columns:minmax(0,1fr)}
  .cave::after{background:linear-gradient(0deg,#0b0f14 8%,#0b0f1499 48%,#0b0f1400 78%)}
  .sky{height:42%}.cave{inset:27% 0 0}
  .note b{font-size:150px}

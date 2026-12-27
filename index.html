@@ -4,8 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Deepwatch – Drohnen für Minecraft 1.21.11</title>
-<meta name="description" content="Fabric-Mod für Minecraft 1.21.11: Drohnen kartieren Höhlen, Land und Meeresboden mit roten Lasern, zeigen alles als Hologramm und bauen Erz ab. Mit Solarfeldern, Windrädern und eigenem Stromnetz.">
+<meta name="description" content="Fabric-Mod für Minecraft 1.21.11: Drohnen kartieren Höhlen, Land und Meeresboden mit roten Lasern, zeigen alles als Hologramm und bauen Erz ab. Mit eigenem Stromnetz, Ruinen und einer verlassenen Stadt.">
 <meta name="theme-color" content="#0b0f14">
+<link rel="canonical" href="https://jackoneill199.github.io/deepwatch/">
+<link rel="alternate" hreflang="de" href="https://jackoneill199.github.io/deepwatch/">
+<link rel="alternate" hreflang="en" href="https://jackoneill199.github.io/deepwatch/en/">
+<link rel="alternate" hreflang="x-default" href="https://jackoneill199.github.io/deepwatch/en/">
+<meta property="og:locale" content="de_DE">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Deepwatch">
 <meta property="og:description" content="Drohnen, die Höhlen, Land und Meeresboden kartieren. Fabric-Mod für Minecraft 1.21.11.">
@@ -15,7 +20,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <a class="skip" href="#kartieren">Zum Inhalt</a>
@@ -29,10 +34,12 @@
     <a href="#brille">Brille</a>
     <a href="#wache">Wache</a>
     <a href="#chor">Chor</a>
+    <a href="#remnants">Remnants</a>
     <a href="#roadmap">Roadmap</a>
     <a href="#installieren">Installieren</a>
     <a href="anleitung.html">Anleitung</a>
   </nav>
+  <a class="lang" href="en/" hreflang="en" lang="en">English</a>
   <button id="motion" type="button" aria-pressed="false" hidden>Bewegung aus</button>
 </header>
 
@@ -47,10 +54,10 @@
     <p class="lead">Eine Drohnen-Mod für Minecraft. Deine Drohnen scannen Höhlen per Laser, zeigen sie als 3D-Hologramm und bauen auf Wunsch das Erz ab.</p>
     <p class="act">
       <!-- VERSION: hier und in main.js (VERSION) ändern -->
-      <a class="btn" data-jar href="https://github.com/JackONeill199/deepwatch/raw/main/deepwatch-1.18.0%2B1.21.11.jar">Herunterladen</a>
-      <a class="btn line" data-trailer="3" href="media/trailer-3.mp4">Trailer ansehen</a>
+      <a class="btn" data-jar href="https://github.com/JackONeill199/deepwatch/raw/main/deepwatch-1.23.2%2B1.21.11.jar">Herunterladen</a>
+      <a class="btn line" data-trailer="4" href="media/trailer-4.mp4">Trailer ansehen</a>
     </p>
-    <p class="small"><span data-version>Version 1.18.0</span>, Fabric, Minecraft 1.21.11</p>
+    <p class="small"><span data-version>Version 1.23.2</span>, Fabric, Minecraft 1.21.11. <a href="#remnants">Neu: das Update „Remnants“</a></p>
   </div>
 </section>
 
@@ -100,6 +107,12 @@
       <li><b>Holo-Raum</b> Einzelne Stellen lassen sich fast bis auf Originalgröße heranholen.</li>
       <li><b>Weltkarte</b> Sammelt alle Scans auf einer Karte. Markierungen sehen auch deine Mitspieler.</li>
     </ul>
+    <h3>Karten für unterwegs</h3>
+    <ul class="three teile">
+      <li><img src="media/teile/wrist_scanner.png" alt="" width="80" height="80" loading="lazy"><b>Handgelenk-Scanner</b> Zeigt die Höhle rund um dich als kleines Hologramm. Ist ein Ausgang gefunden, führt dich eine grüne Linie hinaus.</li>
+      <li><img src="media/teile/tablet.png" alt="" width="80" height="80" loading="lazy"><b>Tablet</b> Damit siehst du unterwegs Strom, Drohnen und Warnungen deiner Basen. Du kannst Drohnen losschicken und zurückrufen.</li>
+      <li><img src="media/teile/radio_mast.png" alt="" width="80" height="80" loading="lazy"><b>Funkmast</b> Verbindet eine Basis mit dem Tablet, auch wenn du weit weg oder tief unter der Erde bist.</li>
+    </ul>
   </div>
 </section>
 
@@ -143,9 +156,14 @@
     </div>
     <figure class="shot full"><video class="clip" src="media/strom.mp4" poster="media/strom.jpg" muted loop playsinline preload="none" aria-label="Windräder und Solarfelder im Abendlicht"></video><figcaption>Solarfelder und Windräder versorgen eine Basis.</figcaption></figure>
     <div class="pair">
-      <figure class="shot"><video class="clip" src="media/windrad.mp4" poster="media/windrad.jpg" muted loop playsinline preload="none" aria-label="Ein Windrad entsteht Stück für Stück: Mast, Generator, Flügel"></video><figcaption><b>Windräder.</b> Du baust sie Stück für Stück auf, vom Fundament bis zu den Flügeln. Es gibt eine selbst gebaute und eine große Ausführung.</figcaption></figure>
+      <figure class="shot"><video class="clip" src="media/windrad.mp4" poster="media/windrad.jpg" muted loop playsinline preload="none" aria-label="Ein Windrad entsteht Stück für Stück: Mast, Generator, Flügel"></video><figcaption><b>Windräder.</b> Sie entstehen Stück für Stück, vom Fundament bis zu den Flügeln. Das kleine baust du von Hand, beim großen hilft der Kreuzer.</figcaption></figure>
       <figure class="shot"><video class="clip" src="media/kabel.mp4" poster="media/kabel.jpg" muted loop playsinline preload="none" aria-label="Ein Kabel rollt sich von der Trommel ab und wird am Verteilerkasten angeschlossen"></video><figcaption><b>Kabel.</b> Neue Geräte verbinden sich mit einem Kraftwerk in der Nähe, wenn du Kupfer dabeihast. Mit dem Kabelwerkzeug verlegst du sie selbst.</figcaption></figure>
     </div>
+    <article class="row">
+      <figure class="shot"><img src="media/reaktor.jpg" alt="Der Fusionsreaktor in Betrieb: ein Ring aus Kupferspulen, hinter den Fenstern leuchtet es violett" width="1200" height="675" loading="lazy"></figure>
+      <div><h3>Fusionsreaktor</h3><p>Ein großes Kraftwerk für später, in derselben Bauart wie der alte Reaktor in der Sperrzone. Brennstoff sind Manganknollen aus der Tiefsee.</p>
+      <h3 class="weiter">Der Kreuzer als Kran</h3><p>Du legst die Teile auf eine Bauplattform, und der Kreuzer setzt sie mit seiner Winde zusammen. So entstehen der Reaktor und das große Windrad.</p></div>
+    </article>
     <div class="cols">
       <figure class="shot"><video class="clip" src="media/quelle.mp4" poster="media/quelle.jpg" muted loop playsinline preload="none" aria-label="Das Quellenkraftwerk steht zwischen heißen Schloten am Meeresgrund"></video><figcaption><b>Quellenkraftwerk.</b> Nutzt die Hitze heißer Quellen in der Tiefsee.</figcaption></figure>
       <dl class="facts">
@@ -181,7 +199,7 @@
   <div class="wrap">
     <div class="head">
       <h2>Drohnen zur Verteidigung</h2>
-      <p>Es gibt drei Modelle, vom Beobachten bis zum Bombenabwurf.</p>
+      <p>Es gibt drei Modelle, vom Beobachten bis zum Bombenabwurf. Am Boden hilft ein Geschützturm.</p>
     </div>
     <article class="row">
       <figure class="shot"><video class="clip" src="media/waechter.mp4" poster="media/waechter.jpg" muted loop playsinline preload="none" aria-label="Die Wächterdrohne markiert Monster mit roten Laserstrahlen"></video></figure>
@@ -195,22 +213,58 @@
       <figure class="shot"><video class="clip" src="media/doom.mp4" poster="media/doom.jpg" muted loop playsinline preload="none" aria-label="Die Doomsday-Drohne erfasst viele Ziele und feuert"></video></figure>
       <div><h3>Doomsday-Drohne</h3><p>Verschießt Lenkraketen und kann eine schwere Bombe abwerfen, die einen brennenden Krater hinterlässt. Nicht neben dem eigenen Haus benutzen. Krater lassen sich abschalten.</p></div>
     </article>
+    <article class="row">
+      <figure class="shot"><video class="clip" src="media/turm.mp4" poster="media/turm.jpg" muted loop playsinline preload="none" aria-label="Zwei Geschütztürme mit hellen Lampen bewachen eine Basis"></video></figure>
+      <div><h3>Geschützturm</h3><p>Steht fest an deiner Basis und hängt am Stromnetz. Die Teile dafür holst du dir von abtrünnigen Maschinen.</p></div>
+    </article>
     <figure class="shot full"><video class="clip" src="media/schlag.mp4" poster="media/schlag.jpg" muted loop playsinline preload="none" aria-label="Der Doomsday-Schlag: Explosion und brennender Krater"></video></figure>
   </div>
 </section>
 
-<section class="s7" id="chor" data-y="-56">
+<section class="s7" id="chor" data-y="-48">
   <div class="wrap">
     <figure class="shot full dark"><video class="clip" src="media/chor.mp4" poster="media/chor.jpg" muted loop playsinline preload="none" aria-label="Laternen in einer dunklen Höhle gehen eine nach der anderen aus"></video></figure>
     <div class="head">
-      <h2>Neue Gegner: der Chor</h2>
+      <h2>Die Gegner: der Chor</h2>
       <p>Der Chor ist eine Gruppe blinder Höhlenwesen, die sich am Schall orientieren. Sie verständigen sich über Klopfzeichen, greifen gemeinsam an und merken sich, was du tust. Auch deine Drohnen können sie hören.</p>
     </div>
     <div class="pair">
       <figure class="shot"><img src="media/chor-land.jpg" alt="Zwei Huscher vorn, dahinter ein Pirscher und die Chormutter" width="1280" height="600" loading="lazy"><figcaption><b>Im Tiefenschiefer.</b> Huscher kundschaften, Pirscher klettern und greifen aus dem Hinterhalt an. Die Chormutter ist selten und spuckt Säure.</figcaption></figure>
       <figure class="shot"><img src="media/chor-meer.jpg" alt="Schimmer mit leuchtenden Ködern, dahinter der Kantor" width="1280" height="600" loading="lazy"><figcaption><b>In der Tiefsee.</b> Schimmer locken dich mit Licht an, Zerrer ziehen dich nach unten. Der Kantor ist so groß wie ein Wal und greift mit Schall an.</figcaption></figure>
     </div>
+    <ul class="three">
+      <li><b>Segler</b> Hängen unter der Decke großer Höhlen und stürzen sich auf Geräusche. Auch Scandrohnen holen sie aus der Luft.</li>
+      <li><b>Horcher</b> Sitzen an Hauswänden in der Sperrzone und sind kaum zu erkennen. Lärm weckt sie, dann klopfen sie.</li>
+      <li><b>Pilzgeflecht</b> Wächst in manchen tiefen Höhlen. Der Chor hört dort jeden Schritt, und die Sporen machen krank. Ein Gegenmittel hilft.</li>
+    </ul>
     <p class="aside">Schleichen und Wolle dämpfen deine Geräusche, helles Licht bremst sie. Entdeckt eine Drohne den Chor, bekommst du einen Alarm. Die Geschichte dahinter steht in Logbüchern, die du in Truhen findest.</p>
+  </div>
+</section>
+
+<section class="s7a" id="remnants" data-y="-54">
+  <div class="wrap">
+    <figure class="shot full"><video class="clip" src="media/stadt.mp4" poster="media/stadt.jpg" muted loop playsinline preload="none" aria-label="Eine verlassene Straße, dann eine Laufmaschine und eine Wachdrohne im Nebel"></video><figcaption>Unterwegs in der Sperrzone.</figcaption></figure>
+    <div class="head">
+      <h2>Neu: das Update „Remnants“</h2>
+      <p>Vor dir war schon jemand hier. Sehr selten liegt im Nebel eine ganze verlassene Stadt, die Sperrzone. Du kannst ihre Straßen, Häuser und die alte Ringbahn darunter erkunden.</p>
+    </div>
+    <article class="row">
+      <figure class="shot"><video class="clip" src="media/ruine.mp4" poster="media/ruine.jpg" muted loop playsinline preload="none" aria-label="Ein überwuchertes Hochhaus, darunter eine Halle und ein Raum voller alter Bildschirme"></video></figure>
+      <div><h3>Ruinen der Alten Zivilisation</h3><p>Von manchen Hochhäusern steht nur noch ein Rest. Darunter geht es tief hinab. Mit einer Energiezelle öffnest du Schotte und weckst alte Terminals. Was damals geschah, findest du selbst heraus.</p></div>
+    </article>
+    <article class="row">
+      <figure class="shot"><video class="clip" src="media/maschine.mp4" poster="media/maschine.jpg" muted loop playsinline preload="none" aria-label="Eine rostige Laufmaschine kommt mit leuchtendem Scheinwerfer durch einen dunklen Gang"></video></figure>
+      <div><h3>Abtrünnige Maschinen</h3><p>Die alten Wachmaschinen laufen noch und halten jeden für einen Eindringling. Sie sehen dich, hören dich aber nicht. Bevor sie schießen, warnen sie mit Licht und Ton. Mit einem Horcher kannst du sie ablenken.</p></div>
+    </article>
+    <article class="row">
+      <figure class="shot"><video class="clip" src="media/suchdrohne.mp4" poster="media/suchdrohne.jpg" muted loop playsinline preload="none" aria-label="Die Suchdrohne startet wie eine Rakete und zieht eine Rauchspur in den Abendhimmel"></video></figure>
+      <div><h3>Suchdrohne</h3><p>Eine alte Sonde für einen einzigen Flug. Sie sucht die nächste unbekannte Stadt und trägt sie auf deinen Karten ein.</p></div>
+    </article>
+    <div class="duo">
+      <figure class="shot"><img src="media/kapsel.jpg" alt="Eine kleine weiß-orange Kapsel unter einem großen Fallschirm, daneben eine Spielfigur" width="536" height="536" loading="lazy"><figcaption><b>Kapsel.</b> Kurz nach Spielbeginn landet sie in deiner Nähe und bringt eine Starthilfe mit.</figcaption></figure>
+      <figure class="shot"><img src="media/bunker.jpg" alt="Ein flacher Betoneingang mit Rolltor in einem grünen Hang" width="900" height="506" loading="lazy"><figcaption><b>Deepwatch-Bunker.</b> Der Handgelenk-Scanner aus der Kapsel führt dich hin. Gegner gibt es dort nicht.</figcaption></figure>
+    </div>
+    <p class="aside">Ruinen, Städte und Bunker entstehen nur in Gebieten, die du noch nicht besucht hast. In einer bestehenden Welt musst du also ein Stück reisen.</p>
   </div>
 </section>
 
@@ -223,23 +277,20 @@
     <div class="plan">
       <section class="done"><h3>Zuletzt fertig</h3>
         <ul>
-          <li><b>Update „Power“</b> Kraftwerke, Kabel, Speicher und große Windräder.</li>
-          <li><b>Handbuch im Spiel</b> Alle Geräte und Rezepte zum Nachschlagen.</li>
-          <li><b>Mehrere Erze pro Auftrag</b> Für Landdrohne und Seedrohne.</li>
-          <li><b>Seedrohne</b> Dazu Manganknollen und heiße Quellen in der Tiefsee.</li>
+          <li><b>Update „Remnants“</b> Ruinen, Sperrzone, abtrünnige Maschinen und Suchdrohne.</li>
+          <li><b>Kapsel und Bunker</b> Ein neuer Einstieg in jede Welt.</li>
+          <li><b>Tablet und Funkmast</b> Deine Basen im Blick, auch unterwegs.</li>
+          <li><b>Kran und Fusionsreaktor</b> Der Kreuzer baut große Anlagen auf.</li>
+          <li><b>Handgelenk-Scanner</b> Zeigt deine Umgebung und den Weg zum Ausgang.</li>
         </ul></section>
       <section class="next"><h3>Als Nächstes</h3>
         <ul>
-          <li><b>Waffenstrom der Jagddrohne</b> Laser und Schienenkanone verbrauchen eigenen Strom. Für den Heimflug bleibt immer genug übrig.</li>
-          <li><b>Fusionsreaktor</b> Ein großes Kraftwerk für späte Spielphasen.</li>
-          <li><b>Forschung</b> Ein Forschungsbaum schaltet neue Geräte und Verbesserungen frei.</li>
+          <li><b>Science Tree</b> Durch Forschung schaltest du neue Geräte und Verbesserungen frei.</li>
         </ul></section>
       <section><h3>Später</h3>
         <ul>
-          <li><b>Alte Zivilisation</b> Ruinen mit einer eigenen Geschichte.</li>
-          <li><b>Die große Krise</b> Der Chor breitet sich aus, und du musst ihn aufhalten.</li>
-          <li><b>Neue Gegner</b> Verwilderte Drohnen und ein Chor-Wesen für die Luft.</li>
-          <li><b>Sperrzone</b> Ein seltenes Biom mit einer verlassenen Stadt.</li>
+          <li><b>Endgame-Krise</b> Eine große Bedrohung für alle, die schon gut ausgerüstet sind.</li>
+          <li><b>Versunkene Städte</b> Ein neues Ziel für Tauchgänge.</li>
         </ul></section>
     </div>
   </div>
@@ -260,23 +311,25 @@
     </div>
     <div class="get">
       <img src="icon.svg" alt="" width="120" height="120" loading="lazy">
-      <p><b data-version>Version 1.18.0</b><br>Fabric, Minecraft 1.21.11</p>
-      <a class="btn" data-jar href="https://github.com/JackONeill199/deepwatch/raw/main/deepwatch-1.18.0%2B1.21.11.jar">Herunterladen</a>
+      <p><b data-version>Version 1.23.2</b><br>Fabric, Minecraft 1.21.11</p>
+      <a class="btn" data-jar href="https://github.com/JackONeill199/deepwatch/raw/main/deepwatch-1.23.2%2B1.21.11.jar">Herunterladen</a>
+      <a class="film" data-trailer="4" href="media/trailer-4.mp4"><img src="media/trailer-4.jpg" alt="" width="1280" height="720" loading="lazy"><span>Trailer 4: Remnants</span></a>
       <p><a data-trailer="3" href="media/trailer-3.mp4">Trailer 3: Power</a><br><a data-trailer="1" href="media/trailer-1.mp4">Trailer 1</a><br><a data-trailer="2" href="media/trailer-2.mp4">Trailer 2: Scannen und Abbauen</a></p>
     </div>
   </div>
   <footer class="wrap">
     <p>Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt oder mit ihnen verbunden.</p>
+    <p>Musik im Trailer „Remnants“: <a href="https://www.scottbuckley.com.au/library/vanguard/">„Vanguard“</a> von Scott Buckley, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, gekürzt und mit Spielklängen gemischt.</p>
     <p>Musik im Trailer „Power“: <a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300025">„The Complex“</a> von Kevin MacLeod (incompetech.com), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, gekürzt und bearbeitet.</p>
-    <p>Trailer mit Photon-Shader. <a href="anleitung.html">Anleitung</a>, <a href="https://github.com/JackONeill199/deepwatch">Deepwatch auf GitHub</a></p>
+    <p>Trailer mit Photon-Shader, „Remnants“ auch mit Distant Horizons. Beides gehört nicht zur Mod. <a href="anleitung.html">Anleitung</a>, <a href="https://github.com/JackONeill199/deepwatch">Deepwatch auf GitHub</a></p>
   </footer>
 </section>
 </main>
 
 <dialog id="player" aria-label="Trailer">
   <video controls playsinline preload="none"></video>
-  <div><button type="button" data-t="1">Trailer 1</button><button type="button" data-t="2">Trailer 2</button><button type="button" data-t="3">Trailer 3: Power</button><button type="button" id="close">Schließen</button></div>
+  <div><button type="button" data-t="1">Trailer 1</button><button type="button" data-t="2">Trailer 2</button><button type="button" data-t="3">Trailer 3: Power</button><button type="button" data-t="4">Trailer 4: Remnants</button><button type="button" id="close">Schließen</button></div>
 </dialog>
-<script src="main.js?v=5"></script>
+<script src="main.js?v=6"></script>
 </body>
 </html>

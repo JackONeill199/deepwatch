@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Deepwatch – Drones for Minecraft 1.21.11</title>
+<meta name="description" content="Fabric mod for Minecraft 1.21.11: drones map caves, land and sea floor with red lasers, show everything as a hologram and mine the ore. With its own power grid, ruins and an abandoned city.">
+<meta name="theme-color" content="#0b0f14">
+<link rel="canonical" href="https://jackoneill199.github.io/deepwatch/en/">
+<link rel="alternate" hreflang="de" href="https://jackoneill199.github.io/deepwatch/">
+<link rel="alternate" hreflang="en" href="https://jackoneill199.github.io/deepwatch/en/">
+<link rel="alternate" hreflang="x-default" href="https://jackoneill199.github.io/deepwatch/en/">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Deepwatch">
+<meta property="og:description" content="Drones that map caves, land and sea floor. Fabric mod for Minecraft 1.21.11.">
+<meta property="og:url" content="https://jackoneill199.github.io/deepwatch/en/">
+<meta property="og:image" content="https://jackoneill199.github.io/deepwatch/media/vorschau-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css?v=4">
+</head>
+<body>
+<a class="skip" href="#kartieren">Skip to content</a>
+
+<header class="top">
+  <a class="mark" href="#oben"><img src="../icon.svg" alt="" width="32" height="32"><span>Deepwatch</span></a>
+  <nav aria-label="Sections">
+    <a href="#kartieren">Mapping</a>
+    <a href="#abbau">Mining</a>
+    <a href="#strom">Power</a>
+    <a href="#brille">Goggles</a>
+    <a href="#wache">Defence</a>
+    <a href="#chor">Choir</a>
+    <a href="#remnants">Remnants</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="#installieren">Install</a>
+    <a href="anleitung.html">Guide</a>
+  </nav>
+  <a class="lang" href="../" hreflang="de" lang="de">Deutsch</a>
+  <button id="motion" type="button" aria-pressed="false" hidden>Motion off</button>
+</header>
+
+<div class="depth" id="depth" aria-hidden="true"><b>Y&nbsp;120</b><i></i></div>
+
+<main>
+<section class="hero" id="oben" data-y="120">
+  <div class="sky"><video class="clip" src="../media/himmel.mp4?v=2" poster="../media/himmel.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+  <div class="cave"><canvas id="cave" aria-hidden="true"></canvas></div>
+  <div class="intro">
+    <h1><img src="../media/wortmarke.svg" alt="Deepwatch" width="640" height="80"></h1>
+    <p class="lead">A drone mod for Minecraft. Your drones scan caves with lasers, show them as a 3D hologram and mine the ore if you want them to.</p>
+    <p class="act">
+      <!-- VERSION: hier und in main.js (VERSION) ändern -->
+      <a class="btn" data-jar href="https://github.com/JackONeill199/deepwatch/raw/main/deepwatch-1.23.2%2B1.21.11.jar">Download</a>
+      <a class="btn line" data-trailer="4" href="../media/trailer-4.mp4">Watch the trailer</a>
+    </p>
+    <p class="small"><span data-version>Version 1.23.2</span>, Fabric, Minecraft 1.21.11. <a href="#remnants">New: the “Remnants” update</a></p>
+  </div>
+</section>
+
+<section class="s1" id="kartieren" data-y="48">
+  <div class="wrap">
+    <div class="head">
+      <h2>Scanning caves</h2>
+      <p>You place a scan station in the cave and launch the scan drones. They split up between the passages and sweep the walls all around with a laser. Above the station you can watch the map take shape live.</p>
+    </div>
+    <figure class="shot full"><video class="clip" src="../media/laser.mp4" poster="../media/laser.jpg" muted loop playsinline preload="none" aria-label="A scan drone cuts through a dark cave with its red laser plane"></video><figcaption>A scan drone at work.</figcaption></figure>
+    <div class="cols">
+      <figure class="shot"><video class="clip" src="../media/holo.mp4" poster="../media/holo.jpg" muted loop playsinline preload="none" aria-label="The hologram of the cave takes shape above the scan station"></video><figcaption>Ores are marked in colour on the map.</figcaption></figure>
+      <dl class="facts">
+        <div><dt>They fly on their own</dt><dd>You do not have to steer anything. When everything is scanned, the drones come back.</dd></div>
+        <div><dt>Built one by one</dt><dd>You craft each drone yourself and put it into the station.</dd></div>
+        <div><dt>They can crash</dt><dd>It does not happen often. You can pick up the wreck and repair it.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="s2" id="kreuzer" data-y="30">
+  <div class="wrap">
+    <div class="head">
+      <h2>Surveying land and sea</h2>
+      <p>For larger areas there are the cruiser and the mother ship. Both survey the surroundings on their own and add cave entrances to the map. Click an entrance and they drop off scan drones there. They also recognise mineshafts, strongholds and shipwrecks.</p>
+    </div>
+    <div class="pair">
+      <figure class="shot"><video class="clip" src="../media/kreuzer.mp4" poster="../media/kreuzer.jpg" muted loop playsinline preload="none" aria-label="The cartography cruiser flies over hills and scans the terrain"></video><figcaption><b>Cartography cruiser.</b> Surveys the land around your base. You do not have to be nearby.</figcaption></figure>
+      <figure class="shot"><video class="clip" src="../media/meer.mp4" poster="../media/meer.jpg" muted loop playsinline preload="none" aria-label="The mother ship releases dive drones"></video><figcaption><b>Mother ship.</b> Sets out from the shipyard, surveys the sea floor and sends dive drones into flooded caves.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="s3" id="holo" data-y="14">
+  <div class="wrap">
+    <figure class="shot full"><video class="clip" src="../media/raum.mp4" poster="../media/raum.jpg" muted loop playsinline preload="none" aria-label="A room completely filled with the hologram of terrain and cave"></video></figure>
+    <div class="head">
+      <h2>Maps as holograms</h2>
+      <p>The surveyed land stands on the table as a model. With holo projectors in the corners, the map fills a whole room and you can walk around in it.</p>
+    </div>
+    <article class="row">
+      <figure class="shot"><video class="clip" src="../media/tisch.mp4" poster="../media/tisch.jpg" muted loop playsinline preload="none" aria-label="The holo table switches on and shows the terrain as a cutaway model"></video></figure>
+      <div><h3>Holo table</h3><p>Shows land and sea like a cutaway model, with earth and rock at the edges. You can zoom, choose entrances and send out drones right from there. Several bases close together appear on one shared map.</p></div>
+    </article>
+    <ul class="three two">
+      <li><b>Holo room</b> You can bring single spots up to almost their original size.</li>
+      <li><b>World map</b> Collects all scans on one map. The other players see your marks too.</li>
+    </ul>
+    <h3>Maps to take along</h3>
+    <ul class="three teile">
+      <li><img src="../media/teile/wrist_scanner.png" alt="" width="80" height="80" loading="lazy"><b>Wrist scanner</b> Shows the cave around you as a small hologram. Once an exit has been found, a green line leads you out.</li>
+      <li><img src="../media/teile/tablet.png" alt="" width="80" height="80" loading="lazy"><b>Tablet</b> Shows you the power, drones and warnings of your bases while you are away. You can launch drones and recall them.</li>
+      <li><img src="../media/teile/radio_mast.png" alt="" width="80" height="80" loading="lazy"><b>Radio mast</b> Connects a base to the tablet, even when you are far away or deep underground.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="s4" id="abbau" data-y="-4">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <h2>Every cave gets a grade</h2>
+        <p>Each scanned cave is graded from A to D. Ores, access and size all count. Try it out here:</p>
+        <form class="grade" id="grade" onsubmit="return false">
+          <label for="g-ore">Ores</label><input id="g-ore" type="range" min="0" max="100" value="62">
+          <label for="g-way">Access</label><input id="g-way" type="range" min="0" max="100" value="55">
+          <label for="g-size">Size</label><input id="g-size" type="range" min="0" max="100" value="40">
+        </form>
+      </div>
+      <output class="note" id="note" for="g-ore g-way g-size" data-g="B"><b>B</b><span>Good</span></output>
+    </div>
+    <figure class="shot full"><video class="clip" src="../media/noten.mp4" poster="../media/noten.jpg" muted loop playsinline preload="none" aria-label="On the holo map the grades B and D stand above the cave entrances"></video><figcaption>In the game, the grade stands above the entrance.</figcaption></figure>
+
+    <div class="head">
+      <h2>Having ore mined</h2>
+      <p>With the dispatch module you choose a cave, one or more ores and the amount at the holo table. The cruiser and the land drone then do the mining.</p>
+    </div>
+    <div class="pair">
+      <figure class="shot"><video class="clip" src="../media/haken.mp4" poster="../media/haken.jpg" muted loop playsinline preload="none" aria-label="The cruiser carries the four-legged land drone on its hook"></video><figcaption>The cruiser takes the land drone to the cave and lowers it on a cable.</figcaption></figure>
+      <figure class="shot"><video class="clip" src="../media/bohrer.mp4" poster="../media/bohrer.jpg" muted loop playsinline preload="none" aria-label="The land drone drills copper ore out of the wall with its arm"></video><figcaption>It mines the ore, which ends up in the chest at the landing pad.</figcaption></figure>
+    </div>
+    <div class="pair">
+      <figure class="shot"><video class="clip" src="../media/seil.mp4" poster="../media/seil.jpg" muted loop playsinline preload="none" aria-label="The land drone pulls itself up a rock face on a rope"></video><figcaption><b>Grappling hook.</b> It takes the land drone up high walls and down deep shafts.</figcaption></figure>
+      <figure class="shot"><video class="clip" src="../media/seedrohne.mp4" poster="../media/seedrohne.jpg" muted loop playsinline preload="none" aria-label="The sea drone dives through dark water with its lamps on"></video><figcaption><b>Sea drone.</b> Follows you under water and mines ore in flooded caves.</figcaption></figure>
+    </div>
+    <p class="aside">Without the dispatch module, the land drone simply follows you. You can fit it with two modules: cargo, light, guard or mining. It cannot reach every ore, but you can see that before it sets off. If you like, it also lights up a whole cave with torches so that no more monsters spawn there.</p>
+  </div>
+</section>
+
+<section class="s4b" id="strom" data-y="-12">
+  <div class="wrap">
+    <div class="head">
+      <h2>Power for your base</h2>
+      <p>Since the “Power” update, almost every device needs electricity. You build power plants, lay cables and store energy for the night.</p>
+    </div>
+    <figure class="shot full"><video class="clip" src="../media/strom.mp4" poster="../media/strom.jpg" muted loop playsinline preload="none" aria-label="Wind turbines and solar fields in the evening light"></video><figcaption>Solar fields and wind turbines supply a base.</figcaption></figure>
+    <div class="pair">
+      <figure class="shot"><video class="clip" src="../media/windrad.mp4" poster="../media/windrad.jpg" muted loop playsinline preload="none" aria-label="A wind turbine goes up piece by piece: mast, generator, blades"></video><figcaption><b>Wind turbines.</b> They go up piece by piece, from the foundation to the blades. You build the small one by hand, and the cruiser helps with the large one.</figcaption></figure>
+      <figure class="shot"><video class="clip" src="../media/kabel.mp4" poster="../media/kabel.jpg" muted loop playsinline preload="none" aria-label="A cable unrolls from its drum and is plugged into the distribution box"></video><figcaption><b>Cables.</b> New devices connect to a power plant nearby if you have copper with you. With the cable tool you lay them yourself.</figcaption></figure>
+    </div>
+    <article class="row">
+      <figure class="shot"><img src="../media/reaktor.jpg" alt="The fusion reactor running: a ring of copper coils with a violet glow behind the windows" width="1200" height="675" loading="lazy"></figure>
+      <div><h3>Fusion reactor</h3><p>A large power plant for later on, of the same design as the old reactor in the Exclusion Zone. Its fuel is manganese nodules from the deep sea.</p>
+      <h3 class="weiter">The cruiser as a crane</h3><p>You put the parts on a building platform, and the cruiser assembles them with its winch. This is how the reactor and the large wind turbine are built.</p></div>
+    </article>
+    <div class="cols">
+      <figure class="shot"><video class="clip" src="../media/quelle.mp4" poster="../media/quelle.jpg" muted loop playsinline preload="none" aria-label="The spring power plant stands between hot vents on the sea floor"></video><figcaption><b>Spring power plant.</b> Uses the heat of hot springs in the deep sea.</figcaption></figure>
+      <dl class="facts">
+        <div><dt>Store it</dt><dd>Storage banks collect power for the night and for calm days.</dd></div>
+        <div><dt>Take it along</dt><dd>Energy cells supply the goggles, the scan station and the drones on the move.</dd></div>
+        <div><dt>Switch it off</dt><dd>If you would rather play without electricity, a game rule turns it off.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="s5" id="brille" data-y="-20">
+  <div class="wrap">
+    <div class="head">
+      <h2>The scan goggles</h2>
+      <p>With them you see scanned caves through walls. They also show you the way to a marked entrance and back out again. Move the slider to compare.</p>
+    </div>
+    <div class="cmp" id="cmp">
+      <img src="../media/brille-aus.jpg" alt="Without goggles: a dark stone wall" width="1280" height="660" loading="lazy">
+      <img class="on" src="../media/brille-an.jpg" alt="With goggles: behind the wall the cave appears in laser lines, redstone in red, lava in orange" width="1280" height="660" loading="lazy">
+      <i aria-hidden="true"></i>
+      <input id="cmp-r" type="range" min="0" max="100" value="58" aria-label="Share of the goggles view">
+    </div>
+    <ul class="three">
+      <li><b>Caves</b> You only see what your drones have scanned. Rough scans have gaps, and older ones fade.</li>
+      <li><b>Monsters</b> Get a red outline for as long as a drone can see them.</li>
+      <li><b class="amber">Your own drones</b> Get an orange outline with name and distance.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="s6" id="wache" data-y="-36">
+  <div class="wrap">
+    <div class="head">
+      <h2>Drones for defence</h2>
+      <p>There are three models, from keeping watch to dropping bombs. On the ground, a gun turret helps out.</p>
+    </div>
+    <article class="row">
+      <figure class="shot"><video class="clip" src="../media/waechter.mp4" poster="../media/waechter.jpg" muted loop playsinline preload="none" aria-label="The sentry drone marks monsters with red laser beams"></video></figure>
+      <div><h3>Sentry drone</h3><p>Circles above your base and marks monsters. You see them live on all maps.</p></div>
+    </article>
+    <article class="row">
+      <figure class="shot"><video class="clip" src="../media/jagd.mp4" poster="../media/jagd.jpg" muted loop playsinline preload="none" aria-label="The hunting drone scans a dark cave with red light and fires"></video></figure>
+      <div><h3>Hunting drone</h3><p>Attacks monsters, either in a fixed area or as your escort. The rail gun deals heavy damage to a single target, the laser hits several at once. Blocks stay intact. It also flies into large caves if the entrance is wide enough.</p></div>
+    </article>
+    <article class="row">
+      <figure class="shot"><video class="clip" src="../media/doom.mp4" poster="../media/doom.jpg" muted loop playsinline preload="none" aria-label="The doomsday drone locks on to many targets and fires"></video></figure>
+      <div><h3>Doomsday drone</h3><p>Fires guided missiles and can drop a heavy bomb that leaves a burning crater. Do not use it next to your own house. Craters can be switched off.</p></div>
+    </article>
+    <article class="row">
+      <figure class="shot"><video class="clip" src="../media/turm.mp4" poster="../media/turm.jpg" muted loop playsinline preload="none" aria-label="Two gun turrets with bright lamps guard a base"></video></figure>
+      <div><h3>Gun turret</h3><p>Stands at your base and runs on the power grid. You get the parts for it from rogue machines.</p></div>
+    </article>
+    <figure class="shot full"><video class="clip" src="../media/schlag.mp4" poster="../media/schlag.jpg" muted loop playsinline preload="none" aria-label="The doomsday strike: explosion and burning crater"></video></figure>
+  </div>
+</section>
+
+<section class="s7" id="chor" data-y="-48">
+  <div class="wrap">
+    <figure class="shot full dark"><video class="clip" src="../media/chor.mp4" poster="../media/chor.jpg" muted loop playsinline preload="none" aria-label="Lanterns in a dark cave go out one after another"></video></figure>
+    <div class="head">
+      <h2>The enemy: the choir</h2>
+      <p>The choir is a group of blind cave creatures that find their way by sound. They signal each other by knocking, attack together and remember what you do. They can hear your drones too.</p>
+    </div>
+    <div class="pair">
+      <figure class="shot"><img src="../media/chor-land.jpg" alt="Two skitters in front, a stalker and the choir mother behind them" width="1280" height="600" loading="lazy"><figcaption><b>In the deepslate.</b> Skitters scout ahead, stalkers climb and attack from ambush. The choir mother is rare and spits acid.</figcaption></figure>
+      <figure class="shot"><img src="../media/chor-meer.jpg" alt="Glimmers with glowing lures, the cantor behind them" width="1280" height="600" loading="lazy"><figcaption><b>In the deep sea.</b> Glimmers lure you with light, draggers pull you down. The cantor is as large as a whale and attacks with sound.</figcaption></figure>
+    </div>
+    <ul class="three">
+      <li><b>Gliders</b> Hang under the ceiling of large caves and drop on anything they hear. They knock scan drones out of the air too.</li>
+      <li><b>Harkers</b> Sit on house walls in the Exclusion Zone and are hard to spot. Noise wakes them, and then they start knocking.</li>
+      <li><b>Fungus</b> Grows in some deep caves. The choir hears every step you take on it, and its spores make you ill. An antidote helps.</li>
+    </ul>
+    <p class="aside">Sneaking and wool muffle your sounds, and bright light slows the choir down. If a drone spots it, you get an alarm. The story behind it is told in logbooks you find in chests.</p>
+  </div>
+</section>
+
+<section class="s7a" id="remnants" data-y="-54">
+  <div class="wrap">
+    <figure class="shot full"><video class="clip" src="../media/stadt.mp4" poster="../media/stadt.jpg" muted loop playsinline preload="none" aria-label="An abandoned street, then a walker and a patrol drone in the fog"></video><figcaption>Out in the Exclusion Zone.</figcaption></figure>
+    <div class="head">
+      <h2>New: the “Remnants” update</h2>
+      <p>Somebody was here before you. Very rarely a whole abandoned city lies in the fog: the Exclusion Zone. You can explore its streets, its houses and the old ring line below.</p>
+    </div>
+    <article class="row">
+      <figure class="shot"><video class="clip" src="../media/ruine.mp4" poster="../media/ruine.jpg" muted loop playsinline preload="none" aria-label="An overgrown high-rise, below it a hall and a room full of old screens"></video></figure>
+      <div><h3>Ruins of the Old Civilisation</h3><p>Of some high-rises only a part is still standing. Below them it goes a long way down. With an energy cell you open bulkheads and wake old terminals. What happened back then is for you to find out.</p></div>
+    </article>
+    <article class="row">
+      <figure class="shot"><video class="clip" src="../media/maschine.mp4" poster="../media/maschine.jpg" muted loop playsinline preload="none" aria-label="A rusty walker comes through a dark passage with its searchlight on"></video></figure>
+      <div><h3>Rogue machines</h3><p>The old guard machines still run and take everybody for an intruder. They can see you, but they cannot hear you. Before they shoot, they warn you with light and sound. You can use a harker to distract them.</p></div>
+    </article>
+    <article class="row">
+      <figure class="shot"><video class="clip" src="../media/suchdrohne.mp4" poster="../media/suchdrohne.jpg" muted loop playsinline preload="none" aria-label="The seeker drone launches like a rocket and leaves a trail of smoke in the evening sky"></video></figure>
+      <div><h3>Seeker drone</h3><p>An old probe for a single flight. It looks for the nearest unknown city and adds it to your maps.</p></div>
+    </article>
+    <div class="duo">
+      <figure class="shot"><img src="../media/kapsel.jpg" alt="A small white and orange capsule under a large parachute, a player standing next to it" width="536" height="536" loading="lazy"><figcaption><b>Capsule.</b> Soon after you start playing, it lands near you with some supplies to get you going.</figcaption></figure>
+      <figure class="shot"><img src="../media/bunker.jpg" alt="A low concrete entrance with a roller door in a green slope" width="900" height="506" loading="lazy"><figcaption><b>Deepwatch Bunker.</b> The wrist scanner from the capsule leads you there. There are no enemies inside.</figcaption></figure>
+    </div>
+    <p class="aside">Ruins, cities and bunkers only appear in areas you have not visited yet. In an existing world you will have to travel a little.</p>
+  </div>
+</section>
+
+<section class="s7b" id="roadmap" data-y="-60">
+  <div class="wrap">
+    <div class="head">
+      <h2>Roadmap</h2>
+      <p>This is what is being worked on. Order and content may still change.</p>
+    </div>
+    <div class="plan">
+      <section class="done"><h3>Recently finished</h3>
+        <ul>
+          <li><b>“Remnants” update</b> Ruins, Exclusion Zone, rogue machines and seeker drone.</li>
+          <li><b>Capsule and bunker</b> A new way to start in every world.</li>
+          <li><b>Tablet and radio mast</b> Keep an eye on your bases while you are away.</li>
+          <li><b>Crane and fusion reactor</b> The cruiser puts up large installations.</li>
+          <li><b>Wrist scanner</b> Shows your surroundings and the way to the exit.</li>
+        </ul></section>
+      <section class="next"><h3>Next</h3>
+        <ul>
+          <li><b>Science tree</b> Research unlocks new devices and improvements.</li>
+        </ul></section>
+      <section><h3>Later</h3>
+        <ul>
+          <li><b>Endgame crisis</b> A great threat for players who are already well equipped.</li>
+          <li><b>Sunken cities</b> A new destination for dives.</li>
+        </ul></section>
+    </div>
+  </div>
+</section>
+
+<section class="s8" id="installieren" data-y="-64">
+  <div class="wrap split">
+    <div>
+      <h2>Installing</h2>
+      <ol>
+        <li>Install <b>Fabric Loader</b> 0.17.0 or newer for Minecraft 1.21.11. The game needs Java 21.</li>
+        <li>Put <a href="https://modrinth.com/mod/fabric-api">Fabric API</a> for 1.21.11 into the <code>mods</code> folder.</li>
+        <li>Put the Deepwatch file into the <code>mods</code> folder as well. Delete older versions first.</li>
+        <li>In multiplayer, the server and all players need the mod.</li>
+      </ol>
+      <p>Shader packs work through Iris. Colours look slightly different depending on the pack.</p>
+      <p>In the game, the handbook helps you along. You craft it from a book and a copper ingot. You can read the same thing here: <a href="anleitung.html">guide with quick start and all recipes</a>.</p>
+    </div>
+    <div class="get">
+      <img src="../icon.svg" alt="" width="120" height="120" loading="lazy">
+      <p><b data-version>Version 1.23.2</b><br>Fabric, Minecraft 1.21.11</p>
+      <a class="btn" data-jar href="https://github.com/JackONeill199/deepwatch/raw/main/deepwatch-1.23.2%2B1.21.11.jar">Download</a>
+      <a class="film" data-trailer="4" href="../media/trailer-4.mp4"><img src="../media/trailer-4.jpg" alt="" width="1280" height="720" loading="lazy"><span>Trailer 4: Remnants</span></a>
+      <p><a data-trailer="3" href="../media/trailer-3-en.mp4">Trailer 3: Power</a><br><a data-trailer="1" href="../media/trailer-1.mp4">Trailer 1 (German captions)</a><br><a data-trailer="2" href="../media/trailer-2.mp4">Trailer 2: Scanning and mining (German captions)</a></p>
+    </div>
+  </div>
+  <footer class="wrap">
+    <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+    <p>Music in the “Remnants” trailer: <a href="https://www.scottbuckley.com.au/library/vanguard/">“Vanguard”</a> by Scott Buckley, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, shortened and mixed with game sounds.</p>
+    <p>Music in the “Power” trailer: <a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300025">“The Complex”</a> by Kevin MacLeod (incompetech.com), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, shortened and edited.</p>
+    <p>Trailers filmed with the Photon shader pack, “Remnants” also with Distant Horizons. Neither is part of the mod. <a href="anleitung.html">Guide</a>, <a href="https://github.com/JackONeill199/deepwatch">Deepwatch on GitHub</a></p>
+  </footer>
+</section>
+</main>
+
+<dialog id="player" aria-label="Trailer">
+  <video controls playsinline preload="none"></video>
+  <div><button type="button" data-t="1">Trailer 1</button><button type="button" data-t="2">Trailer 2</button><button type="button" data-t="3">Trailer 3: Power</button><button type="button" data-t="4">Trailer 4: Remnants</button><button type="button" id="close">Close</button></div>
+</dialog>
+<script src="../main.js?v=6"></script>
+</body>
+</html>

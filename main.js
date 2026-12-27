@@ -1,7 +1,10 @@
 /* ===== Neue Version der Mod: nur diese Zeile ändern ===== */
-const VERSION = '1.18.0';
+const VERSION = '1.23.2';
 /* ======================================================== */
 {
+/* Gilt für beide Sprachen, die Seite legt sie mit <html lang> fest. */
+const EN = document.documentElement.lang === 'en', MEDIA = new URL('media/', document.currentScript.src).href, POSTER = { 4: 'trailer-4.jpg' };
+const GRADES = EN ? { A: 'Very good', B: 'Good', C: 'Fair', D: 'Poor' } : { A: 'Sehr gut', B: 'Gut', C: 'Mittel', D: 'Schlecht' };
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 for (const a of $$('[data-jar]')) a.href = `https://github.com/JackONeill199/deepwatch/raw/main/deepwatch-${VERSION}%2B1.21.11.jar`;
 for (const e of $$('[data-version]')) e.textContent = 'Version ' + VERSION;
@@ -61,7 +64,7 @@ const sliders = ['#g-ore', '#g-way', '#g-size'].map(s => $(s)), note = $('#note'
 function grade() {
 	const [ore, way, size] = sliders.map(s => +s.value), p = ore * .5 + way * .3 + size * .2;
 	const g = p >= 70 ? 'A' : p >= 50 ? 'B' : p >= 30 ? 'C' : 'D';
-	note.dataset.g = g; $('b', note).textContent = g; $('span', note).textContent = { A: 'Sehr gut', B: 'Gut', C: 'Mittel', D: 'Schlecht' }[g];
+	note.dataset.g = g; $('b', note).textContent = g; $('span', note).textContent = GRADES[g];
 }
 for (const s of sliders) s.addEventListener('input', grade);
 grade();
@@ -73,10 +76,14 @@ const slide = () => cmp.style.setProperty('--x', range.value + '%');
 range.addEventListener('input', slide);
 slide();
 
+/* Der Sprachwechsel bleibt beim gleichen Abschnitt. */
+$('.lang').addEventListener('click', e => { const s = parts.findLast(p => p.id && p.offsetTop <= scrollY + 100); if (s && s !== parts[0]) e.currentTarget.hash = s.id; });
+
 /* Trailer */
 const dialog = $('#player'), film = $('video', dialog);
 function show(n) {
-	film.src = `media/trailer-${n}.mp4`;
+	film.poster = POSTER[n] ? MEDIA + POSTER[n] : '';
+	film.src = MEDIA + (EN && n === '3' ? 'trailer-3-en' : 'trailer-' + n) + '.mp4';
 	for (const b of $$('[data-t]', dialog)) b.setAttribute('aria-pressed', String(b.dataset.t === n));
 	film.play().catch(() => {});
 }
