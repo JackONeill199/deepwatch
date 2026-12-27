@@ -6,7 +6,7 @@ const VERSION = '1.23.2';
 const EN = document.documentElement.lang === 'en', MEDIA = new URL('media/', document.currentScript.src).href, POSTER = { 4: 'trailer-4.jpg' };
 const GRADES = EN ? { A: 'Very good', B: 'Good', C: 'Fair', D: 'Poor' } : { A: 'Sehr gut', B: 'Gut', C: 'Mittel', D: 'Schlecht' };
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-for (const a of $$('[data-jar]')) a.href = `https://github.com/JackONeill199/deepwatch/raw/main/deepwatch-${VERSION}%2B1.21.11.jar`;
+for (const a of $$('[data-jar]')) a.href = `https://github.com/JackONeill199/deepwatch/releases/download/v${VERSION}/deepwatch-${VERSION}%2B1.21.11.jar`;
 for (const e of $$('[data-version]')) e.textContent = 'Version ' + VERSION;
 
 /* Motion: follows the system setting, can be switched in the header. */
