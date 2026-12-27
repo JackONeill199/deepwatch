@@ -76,8 +76,8 @@ main>section:not(.hero)::before{clip-path:inset(2px 0 0);content:"";position:abs
 .facts dt{font-size:clamp(28px,3vw,40px);line-height:1.1;font-weight:700;color:var(--holo)}
 .facts dd{color:#d5dee4}
 /* Kapsel quadratisch, Bunker 16:9, beide gleich hoch */
-.duo{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,16fr);gap:clamp(20px,2.4vw,36px)}
-.duo .shot img{aspect-ratio:16/9}.duo .shot:first-child img{aspect-ratio:1}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.4vw,36px)}
+.duo .shot img{aspect-ratio:16/9}
 .teile img{width:64px;height:64px;margin-bottom:10px}
 .row .weiter{margin-top:28px}
 .film{width:100%;max-width:420px;padding:0!important}
