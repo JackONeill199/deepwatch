@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Deepwatch – Drohnen für Minecraft 1.21.11</title>
-<meta name="description" content="Fabric-Mod für Minecraft 1.21.11: Drohnen kartieren Höhlen, Land und Meeresboden mit roten Lasern, zeigen alles als Hologramm und bauen Erz ab. Mit eigenem Stromnetz, Ruinen und einer verlassenen Stadt.">
+<meta name="description" content="Fabric-Mod für Minecraft 1.21.11: Drohnen kartieren Höhlen, Land und Meeresboden mit roten Lasern, zeigen alles als Hologramm und bauen Erz ab. Mit Forschung, eigenem Stromnetz, Ruinen und verlassenen Städten.">
 <meta name="theme-color" content="#0b0f14">
 <link rel="canonical" href="https://jackoneill199.github.io/deepwatch/">
 <link rel="alternate" hreflang="de" href="https://jackoneill199.github.io/deepwatch/">
@@ -20,7 +20,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <a class="skip" href="#kartieren">Zum Inhalt</a>
@@ -32,6 +32,7 @@
     <a href="#abbau">Abbauen</a>
     <a href="#strom">Strom</a>
     <a href="#brille">Brille</a>
+    <a href="#forschung">Forschung</a>
     <a href="#wache">Wache</a>
     <a href="#chor">Chor</a>
     <a href="#remnants">Remnants</a>
@@ -54,10 +55,10 @@
     <p class="lead">Eine Drohnen-Mod für Minecraft. Deine Drohnen scannen Höhlen per Laser, zeigen sie als 3D-Hologramm und bauen auf Wunsch das Erz ab.</p>
     <p class="act">
       <!-- VERSION: hier und in main.js (VERSION) ändern -->
-      <a class="btn" data-jar href="https://github.com/JackONeill199/deepwatch/releases/download/v1.23.2/deepwatch-1.23.2%2B1.21.11.jar">Herunterladen</a>
-      <a class="btn line" data-trailer="4" href="media/trailer-4.mp4">Trailer ansehen</a>
+      <a class="btn" data-jar href="https://github.com/JackONeill199/deepwatch/releases/download/v1.30.3/deepwatch-1.30.3%2B1.21.11.jar">Herunterladen</a>
+      <a class="btn line" data-trailer="5" href="media/trailer-5.mp4">Trailer ansehen</a>
     </p>
-    <p class="small"><span data-version>Version 1.23.2</span>, Fabric, Minecraft 1.21.11. <a href="#remnants">Neu: das Update „Remnants“</a></p>
+    <p class="small"><span data-version>Version 1.30.3</span>, Fabric, Minecraft 1.21.11. <a href="#forschung">Neu: das Update „Research and Command“</a></p>
   </div>
 </section>
 
@@ -103,6 +104,10 @@
       <figure class="shot"><video class="clip" src="media/tisch.mp4" poster="media/tisch.jpg" muted loop playsinline preload="none" aria-label="Der Holotisch geht an und zeigt das Gelände als aufgeschnittenes Modell"></video></figure>
       <div><h3>Holotisch</h3><p>Zeigt Land und Meer wie ein aufgeschnittenes Modell, mit Erde und Fels an den Kanten. Du kannst zoomen, Eingänge auswählen und Drohnen direkt von dort losschicken. Mehrere Basen in der Nähe erscheinen auf einer gemeinsamen Karte.</p></div>
     </article>
+    <article class="row">
+      <figure class="shot"><video class="clip" src="media/einsatz.mp4" poster="media/einsatz.jpg" muted loop playsinline preload="none" aria-label="Im Holo-Raum fliegen kleine Drohnenmodelle über das Gelände, eine Landdrohne läuft mit, Monster sind eingerahmt"></video></figure>
+      <div><h3>Der Holo-Raum als Einsatzzentrale</h3><p>Du siehst jede Drohne deiner Basis als kleines Modell mit ihrem Weg und ihrer Arbeit. Erkannte Monster sind eingerahmt, und eine Höhle wächst beim Scannen ins Bild. Klickst du eine Drohne an, wandert der Ausschnitt mit ihr mit. Den letzten Einsatz kannst du dir im Zeitraffer noch einmal ansehen.</p></div>
+    </article>
     <ul class="three two">
       <li><b>Holo-Raum</b> Einzelne Stellen lassen sich fast bis auf Originalgröße heranholen.</li>
       <li><b>Weltkarte</b> Sammelt alle Scans auf einer Karte. Markierungen sehen auch deine Mitspieler.</li>
@@ -110,7 +115,7 @@
     <h3>Karten für unterwegs</h3>
     <ul class="three teile">
       <li><img src="media/teile/wrist_scanner.png" alt="" width="80" height="80" loading="lazy"><b>Handgelenk-Scanner</b> Zeigt die Höhle rund um dich als kleines Hologramm. Ist ein Ausgang gefunden, führt dich eine grüne Linie hinaus.</li>
-      <li><img src="media/teile/tablet.png" alt="" width="80" height="80" loading="lazy"><b>Tablet</b> Damit siehst du unterwegs Strom, Drohnen und Warnungen deiner Basen. Du kannst Drohnen losschicken und zurückrufen.</li>
+      <li><img src="media/teile/tablet.png" alt="" width="80" height="80" loading="lazy"><b>Tablet</b> Damit siehst du unterwegs Strom, Drohnen und Warnungen deiner Basen. Du kannst Drohnen losschicken, zurückrufen und Land- oder Seedrohne zu dir kommen lassen.</li>
       <li><img src="media/teile/radio_mast.png" alt="" width="80" height="80" loading="lazy"><b>Funkmast</b> Verbindet eine Basis mit dem Tablet, auch wenn du weit weg oder tief unter der Erde bist.</li>
     </ul>
   </div>
@@ -144,7 +149,7 @@
       <figure class="shot"><video class="clip" src="media/seil.mp4" poster="media/seil.jpg" muted loop playsinline preload="none" aria-label="Die Landdrohne zieht sich an einem Seil die Felswand hinauf"></video><figcaption><b>Seilhaken.</b> Damit kommt die Landdrohne hohe Wände hinauf und in tiefe Schächte hinunter.</figcaption></figure>
       <figure class="shot"><video class="clip" src="media/seedrohne.mp4" poster="media/seedrohne.jpg" muted loop playsinline preload="none" aria-label="Die Seedrohne taucht mit eingeschalteten Leuchten durch dunkles Wasser"></video><figcaption><b>Seedrohne.</b> Begleitet dich unter Wasser und baut Erz in gefluteten Höhlen ab.</figcaption></figure>
     </div>
-    <p class="aside">Ohne Leitstand läuft dir die Landdrohne einfach hinterher. Du kannst sie mit zwei Modulen ausrüsten: Fracht, Licht, Schutz oder Abbau. Nicht jedes Erz ist für sie erreichbar, das siehst du aber vor dem Start. Auf Wunsch leuchtet sie auch eine ganze Höhle mit Fackeln aus, damit dort keine Monster mehr entstehen.</p>
+    <p class="aside">Ohne Leitstand läuft dir die Landdrohne einfach hinterher. Du kannst sie mit zwei Modulen ausrüsten: Fracht, Licht, Schutz oder Abbau. Nicht jedes Erz ist für sie erreichbar, das siehst du aber vor dem Start. Auf Wunsch leuchtet sie auch eine ganze Höhle mit Fackeln aus, damit dort keine Monster mehr entstehen. Jede große Drohne führt ein Flugbuch über ihre Einsätze.</p>
   </div>
 </section>
 
@@ -169,6 +174,7 @@
       <dl class="facts">
         <div><dt>Speichern</dt><dd>Speicherbänke sammeln Strom für Nacht und Flaute.</dd></div>
         <div><dt>Mitnehmen</dt><dd>Energiezellen versorgen Brille, Scanstation und Drohnen unterwegs.</dd></div>
+        <div><dt>Beleuchten</dt><dd>Deckenleuchten, Grubenlampen und Flutlichter halten Monster fern, solange Strom da ist.</dd></div>
         <div><dt>Abschalten</dt><dd>Wer ohne Strom spielen möchte, stellt ihn mit einer Spielregel ab.</dd></div>
       </dl>
     </div>
@@ -195,11 +201,35 @@
   </div>
 </section>
 
+<section class="s5b" id="forschung" data-y="-28">
+  <div class="wrap">
+    <figure class="shot full"><video class="clip" src="media/forschung.mp4" poster="media/forschung.jpg" muted loop playsinline preload="none" aria-label="Im dunklen Labor gehen Licht, Probenkammer und Bildschirm der Forschungsbank an"></video><figcaption>Die Forschungsbank geht in Betrieb.</figcaption></figure>
+    <div class="head">
+      <h2>Neu: das Update „Research and Command“</h2>
+      <p>Was du aus Höhlen und Ruinen mitbringst, bringt dich jetzt weiter. Größere Geräte erforschst du Schritt für Schritt, und alle Spieler einer Welt forschen gemeinsam.</p>
+    </div>
+    <article class="row">
+      <figure class="shot"><video class="clip" src="media/proben.mp4" poster="media/proben.jpg" muted loop playsinline preload="none" aria-label="Über der Forschungsbank entstehen nacheinander die Hologramme von drei Proben"></video></figure>
+      <div><h3>Forschungsbank</h3><p>Sie tastet deine Proben ab, und darüber entsteht ihr Hologramm. Zu jeder neuen Art schreibt Hadal, die Forschungs-KI der Deepwatch, einen kurzen Befund. Proben, neue Höhlen und entdeckte Bauwerke bringen Punkte, mit denen du im Forschungsbaum wählst, was als Nächstes kommt: Kartieren, Arbeiten, Meer, Verteidigen oder Energie.</p></div>
+    </article>
+    <article class="row">
+      <figure class="shot"><img src="media/server.jpg" alt="Vier Rechenserver nebeneinander, in den Einschüben leuchten türkise und gelbe Lichter" width="1280" height="720" loading="lazy"></figure>
+      <div><h3>Rechenserver</h3><p>Für schwierige Forschung braucht Hadal Rechenleistung. Die Server baust du aus Prozessoren, die noch in alten Rechnern stecken, und schließt sie ans Stromnetz der Forschungsbank an. Mit mehr Servern geht es schneller.</p></div>
+    </article>
+    <ul class="three">
+      <li><b>Forschungsaufträge</b> Hadal schlägt dir Aufgaben vor, die in deiner Welt möglich sind. Zu schwere kannst du tauschen.</li>
+      <li><b>Alte Datenträger</b> Serverschränke und Terminals lassen sich ausschlachten. Manche Festplatte ist noch lesbar, und einige große Geräte brauchen einen geretteten Datensatz.</li>
+      <li><b>Bauwerke auswerten</b> Haben die Drohnen ein Bauwerk erkundet, siehst du, was sie dort entdeckt haben: alte Rechner, Kisten und Gefahren.</li>
+    </ul>
+    <p class="aside">In bestehenden Welten bleibt alles, was du gebaut hast. Wer ohne Forschung spielen möchte, stellt sie mit einer Spielregel ab.</p>
+  </div>
+</section>
+
 <section class="s6" id="wache" data-y="-36">
   <div class="wrap">
     <div class="head">
       <h2>Drohnen zur Verteidigung</h2>
-      <p>Es gibt drei Modelle, vom Beobachten bis zum Bombenabwurf. Am Boden hilft ein Geschützturm.</p>
+      <p>Es gibt drei Modelle, vom Beobachten bis zum Bombenabwurf. Am Boden helfen Geschütztürme und eine Alarmanlage.</p>
     </div>
     <article class="row">
       <figure class="shot"><video class="clip" src="media/waechter.mp4" poster="media/waechter.jpg" muted loop playsinline preload="none" aria-label="Die Wächterdrohne markiert Monster mit roten Laserstrahlen"></video></figure>
@@ -214,8 +244,12 @@
       <div><h3>Doomsday-Drohne</h3><p>Verschießt Lenkraketen und kann eine schwere Bombe abwerfen, die einen brennenden Krater hinterlässt. Nicht neben dem eigenen Haus benutzen. Krater lassen sich abschalten.</p></div>
     </article>
     <article class="row">
-      <figure class="shot"><video class="clip" src="media/turm.mp4" poster="media/turm.jpg" muted loop playsinline preload="none" aria-label="Zwei Geschütztürme mit hellen Lampen bewachen eine Basis"></video></figure>
-      <div><h3>Geschützturm</h3><p>Steht fest an deiner Basis und hängt am Stromnetz. Die Teile dafür holst du dir von abtrünnigen Maschinen.</p></div>
+      <figure class="shot"><video class="clip" src="media/tuerme.mp4" poster="media/tuerme.jpg" muted loop playsinline preload="none" aria-label="Nachts feuert erst ein Geschützturm mit seiner Kanone, dann einer mit einem Laser"></video></figure>
+      <div><h3>Geschützturm</h3><p>Steht fest an deiner Basis und hängt am Stromnetz. Du rüstest ihn mit einer Kanone aus, die Patronen braucht, oder mit dem leisen, schwächeren Turmlaser. Die Teile für den Turm holst du dir von abtrünnigen Maschinen.</p></div>
+    </article>
+    <article class="row">
+      <figure class="shot"><video class="clip" src="media/alarm.mp4" poster="media/alarm.jpg" muted loop playsinline preload="none" aria-label="Nachts schlägt ein Bodensensor im Gras an, dann dreht sich die Warnleuchte einer Alarmsirene"></video></figure>
+      <div><h3>Alarmanlage</h3><p>Bodensensoren spüren den Chor, bevor du ihn siehst. Die Alarmzentrale zeigt, aus welcher Richtung er kommt, weckt die Türme und schickt auf Wunsch die Jagddrohne los. Den Alarm gibt es laut mit Sirene oder still.</p></div>
     </article>
     <figure class="shot full"><video class="clip" src="media/schlag.mp4" poster="media/schlag.jpg" muted loop playsinline preload="none" aria-label="Der Doomsday-Schlag: Explosion und brennender Krater"></video></figure>
   </div>
@@ -235,7 +269,7 @@
     <ul class="three">
       <li><b>Segler</b> Hängen unter der Decke großer Höhlen und stürzen sich auf Geräusche. Auch Scandrohnen holen sie aus der Luft.</li>
       <li><b>Horcher</b> Sitzen an Hauswänden in der Sperrzone und sind kaum zu erkennen. Lärm weckt sie, dann klopfen sie.</li>
-      <li><b>Pilzgeflecht</b> Wächst in manchen tiefen Höhlen. Der Chor hört dort jeden Schritt, und die Sporen machen krank. Ein Gegenmittel hilft.</li>
+      <li><b>Pilzgeflecht</b> Wächst in manchen tiefen Höhlen. Der Chor hört dort jeden Schritt, und die Sporen machen krank. Ein Gegenmittel hilft. Scandrohnen melden dir die Fundorte.</li>
     </ul>
     <p class="aside">Schleichen und Wolle dämpfen deine Geräusche, helles Licht bremst sie. Entdeckt eine Drohne den Chor, bekommst du einen Alarm. Die Geschichte dahinter steht in Logbüchern, die du in Truhen findest.</p>
   </div>
@@ -245,7 +279,7 @@
   <div class="wrap">
     <figure class="shot full"><video class="clip" src="media/stadt.mp4" poster="media/stadt.jpg" muted loop playsinline preload="none" aria-label="Eine verlassene Straße, dann eine Laufmaschine und eine Wachdrohne im Nebel"></video><figcaption>Unterwegs in der Sperrzone.</figcaption></figure>
     <div class="head">
-      <h2>Neu: das Update „Remnants“</h2>
+      <h2>Spuren der Alten Zivilisation</h2>
       <p>Vor dir war schon jemand hier. Sehr selten liegt im Nebel eine ganze verlassene Stadt, die Sperrzone. Du kannst ihre Straßen, Häuser und die alte Ringbahn darunter erkunden.</p>
     </div>
     <article class="row">
@@ -254,12 +288,16 @@
     </article>
     <article class="row">
       <figure class="shot"><video class="clip" src="media/maschine.mp4" poster="media/maschine.jpg" muted loop playsinline preload="none" aria-label="Eine rostige Laufmaschine kommt mit leuchtendem Scheinwerfer durch einen dunklen Gang"></video></figure>
-      <div><h3>Abtrünnige Maschinen</h3><p>Die alten Wachmaschinen laufen noch und halten jeden für einen Eindringling. Sie sehen dich, hören dich aber nicht. Bevor sie schießen, warnen sie mit Licht und Ton. Mit einem Horcher kannst du sie ablenken.</p></div>
+      <div><h3>Abtrünnige Maschinen</h3><p>Die alten Wachmaschinen laufen noch und halten jeden für einen Eindringling. Sie sehen dich, hören dich aber nicht. Laufmaschinen und Wachdrohnen gehen feste Runden und rufen sich gegenseitig zu Hilfe. Bevor sie schießen, warnen sie dich. Gehst du dann zurück, beobachten sie dich nur. Mit einem Horcher kannst du sie ablenken.</p></div>
     </article>
     <article class="row">
       <figure class="shot"><video class="clip" src="media/suchdrohne.mp4" poster="media/suchdrohne.jpg" muted loop playsinline preload="none" aria-label="Die Suchdrohne startet wie eine Rakete und zieht eine Rauchspur in den Abendhimmel"></video></figure>
       <div><h3>Suchdrohne</h3><p>Eine alte Sonde für einen einzigen Flug. Sie sucht die nächste unbekannte Stadt und trägt sie auf deinen Karten ein.</p></div>
     </article>
+    <div class="duo">
+      <figure class="shot"><img src="media/versunken.jpg" alt="Eine überflutete Straße mit Autowracks zwischen bewachsenen Hochhäusern, dazwischen hohe Algen" width="854" height="480" loading="lazy"><figcaption><b>Versunkene Städte.</b> Hochhäuser, die halb aus dem Meer ragen, darunter Straßen und ein Bahnhof. Eine alte Seekarte aus einem Schiffswrack kann dir den Weg zeigen.</figcaption></figure>
+      <figure class="shot"><img src="media/teleskop.jpg" alt="Ein rostiges Radioteleskop mit zerrissener Schüssel auf einem grünen Hügel" width="1280" height="720" loading="lazy"><figcaption><b>Außenposten.</b> Radioteleskope, Bergwerke und Frachthöfe stehen einzeln in der Landschaft, weitere Anlagen liegen am Meeresgrund.</figcaption></figure>
+    </div>
     <div class="duo">
       <figure class="shot"><img src="media/kapsel.jpg" alt="Eine weiß-orange Kapsel sinkt an einem großen Fallschirm neben einem Kirschbaum herab, eine Spielfigur sieht ihr zu" width="1072" height="603" loading="lazy"><figcaption><b>Kapsel.</b> Kurz nach Spielbeginn landet sie in deiner Nähe und bringt eine Starthilfe mit.</figcaption></figure>
       <figure class="shot"><img src="media/bunker.jpg" alt="Ein bemooster Betoneingang mit Rolltor in einem Hang, dahinter ein verschneiter Berg, davor eine Spielfigur" width="1280" height="720" loading="lazy"><figcaption><b>Deepwatch-Bunker.</b> Der Handgelenk-Scanner aus der Kapsel führt dich hin. Gegner gibt es dort nicht.</figcaption></figure>
@@ -277,20 +315,19 @@
     <div class="plan">
       <section class="done"><h3>Zuletzt fertig</h3>
         <ul>
-          <li><b>Update „Remnants“</b> Ruinen, Sperrzone, abtrünnige Maschinen und Suchdrohne.</li>
-          <li><b>Kapsel und Bunker</b> Ein neuer Einstieg in jede Welt.</li>
-          <li><b>Tablet und Funkmast</b> Deine Basen im Blick, auch unterwegs.</li>
-          <li><b>Kran und Fusionsreaktor</b> Der Kreuzer baut große Anlagen auf.</li>
-          <li><b>Handgelenk-Scanner</b> Zeigt deine Umgebung und den Weg zum Ausgang.</li>
+          <li><b>Update „Research and Command“</b> Forschungsbank, Forschungsbaum, Aufträge und Rechenserver.</li>
+          <li><b>Holo-Raum als Einsatzzentrale</b> Alle Drohnen live, der letzte Einsatz als Wiederholung.</li>
+          <li><b>Türme und Alarmanlage</b> Deine Basis meldet sich, bevor der Chor da ist.</li>
+          <li><b>Versunkene Städte und Außenposten</b> Neue Ziele über und unter Wasser.</li>
         </ul></section>
       <section class="next"><h3>Als Nächstes</h3>
         <ul>
-          <li><b>Science Tree</b> Durch Forschung schaltest du neue Geräte und Verbesserungen frei.</li>
+          <li><b>Basis und Bedienung</b> Karte, Drohnen, Basis und Schutz in einem gemeinsamen Fenster.</li>
         </ul></section>
       <section><h3>Später</h3>
         <ul>
           <li><b>Endgame-Krise</b> Eine große Bedrohung für alle, die schon gut ausgerüstet sind.</li>
-          <li><b>Versunkene Städte</b> Ein neues Ziel für Tauchgänge.</li>
+          <li><b>Mehr für die alten Städte</b> Mehr Einrichtung und neue Gegenstände.</li>
         </ul></section>
     </div>
   </div>
@@ -311,25 +348,26 @@
     </div>
     <div class="get">
       <img src="icon.svg" alt="" width="120" height="120" loading="lazy">
-      <p><b data-version>Version 1.23.2</b><br>Fabric, Minecraft 1.21.11</p>
-      <a class="btn" data-jar href="https://github.com/JackONeill199/deepwatch/releases/download/v1.23.2/deepwatch-1.23.2%2B1.21.11.jar">Herunterladen</a>
-      <a class="film" data-trailer="4" href="media/trailer-4.mp4"><img src="media/trailer-4.jpg" alt="" width="1280" height="720" loading="lazy"><span>Trailer 4: Remnants</span></a>
-      <p><a data-trailer="3" href="media/trailer-3.mp4">Trailer 3: Power</a><br><a data-trailer="1" href="media/trailer-1.mp4">Trailer 1</a><br><a data-trailer="2" href="media/trailer-2.mp4">Trailer 2: Scannen und Abbauen</a></p>
+      <p><b data-version>Version 1.30.3</b><br>Fabric, Minecraft 1.21.11</p>
+      <a class="btn" data-jar href="https://github.com/JackONeill199/deepwatch/releases/download/v1.30.3/deepwatch-1.30.3%2B1.21.11.jar">Herunterladen</a>
+      <a class="film" data-trailer="5" href="media/trailer-5.mp4"><img src="media/trailer-5.jpg" alt="" width="1280" height="720" loading="lazy"><span>Trailer 5: Research and Command</span></a>
+      <p><a data-trailer="4" href="media/trailer-4.mp4">Trailer 4: Remnants</a><br><a data-trailer="3" href="media/trailer-3.mp4">Trailer 3: Power</a><br><a data-trailer="1" href="media/trailer-1.mp4">Trailer 1</a><br><a data-trailer="2" href="media/trailer-2.mp4">Trailer 2: Scannen und Abbauen</a></p>
     </div>
   </div>
   <footer class="wrap">
     <p>Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt oder mit ihnen verbunden.</p>
+    <p>Musik im Trailer „Research and Command“: <a href="https://www.scottbuckley.com.au/library/neon/">„Neon“</a> von Scott Buckley, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, gekürzt und mit Spielklängen gemischt.</p>
     <p>Musik im Trailer „Remnants“: <a href="https://www.scottbuckley.com.au/library/vanguard/">„Vanguard“</a> von Scott Buckley, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, gekürzt und mit Spielklängen gemischt.</p>
     <p>Musik im Trailer „Power“: <a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300025">„The Complex“</a> von Kevin MacLeod (incompetech.com), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, gekürzt und bearbeitet.</p>
-    <p>Trailer mit Photon-Shader, „Remnants“ auch mit Distant Horizons. Beides gehört nicht zur Mod. <a href="anleitung.html">Anleitung</a>, <a href="https://github.com/JackONeill199/deepwatch">Deepwatch auf GitHub</a></p>
+    <p>Trailer mit Photon-Shader, „Remnants“ und „Research and Command“ auch mit Distant Horizons. Beides gehört nicht zur Mod. <a href="anleitung.html">Anleitung</a>, <a href="https://github.com/JackONeill199/deepwatch">Deepwatch auf GitHub</a></p>
   </footer>
 </section>
 </main>
 
 <dialog id="player" aria-label="Trailer">
   <video controls playsinline preload="none"></video>
-  <div><button type="button" data-t="1">Trailer 1</button><button type="button" data-t="2">Trailer 2</button><button type="button" data-t="3">Trailer 3: Power</button><button type="button" data-t="4">Trailer 4: Remnants</button><button type="button" id="close">Schließen</button></div>
+  <div><button type="button" data-t="1">Trailer 1</button><button type="button" data-t="2">Trailer 2</button><button type="button" data-t="3">Trailer 3: Power</button><button type="button" data-t="4">Trailer 4: Remnants</button><button type="button" data-t="5">Trailer 5: Research and Command</button><button type="button" id="close">Schließen</button></div>
 </dialog>
-<script src="main.js?v=7"></script>
+<script src="main.js?v=8"></script>
 </body>
 </html>

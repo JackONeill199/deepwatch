@@ -58,6 +58,7 @@ main>section:not(.hero)::before{clip-path:inset(2px 0 0);content:"";position:abs
 .s4{--rock:#19242e;--k:url(media/kante2.svg)}
 .s4b{--rock:#17202a;--k:url(media/kante1.svg)}
 .s5{--rock:#141c24;--k:url(media/kante3.svg)}
+.s5b{--rock:#12191f;--k:url(media/kante2.svg)}
 .s6{--rock:#10161c;--k:url(media/kante1.svg)}
 .s7{--rock:#090d0c;--k:url(media/kante2.svg)}
 .s7a{--rock:#080b0b;--k:url(media/kante3.svg)}
